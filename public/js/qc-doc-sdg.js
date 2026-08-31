@@ -62576,7 +62576,7 @@ createHTML: (html) => {
 	}, [], []));
 	//#endregion
 	//#region src/sdg/components/utils.js
-	var Utils = class {
+	var Utils = class Utils {
 		static assetsBasePath = document.currentScript.getAttribute("sdg-assets-base-path") || new URL(document.currentScript.src).pathname.split("/").slice(0, -2).join("/") || "/";
 		static cssRelativePath = `${this.assetsBasePath}/css/`.replace("//", "/");
 		static imagesRelativePath = `${this.assetsBasePath}/img/`.replace("//", "/");
@@ -62592,6 +62592,13 @@ createHTML: (html) => {
 		*/
 		static getPageLanguage() {
 			return document.getElementsByTagName("html")[0].getAttribute("lang") || "fr";
+		}
+		/**
+		* Langue de base de la page, sans la région : « fr-CA » donne « fr ».
+		* @returns {string}
+		*/
+		static getPageBaseLanguage() {
+			return Utils.getPageLanguage().split("-")[0].toLowerCase();
 		}
 		static isTruthy(value) {
 			if (typeof value === "boolean") return value;
