@@ -5,6 +5,7 @@
 ### Ajouté
 - **Pied de page de navigation** (`qc-nav-footer`, nouveau composant) : section facultative placée au-dessus du pied de page du PIV. Titre du site ou du service (lien vers l'accueil, niveau réglable par `title-tag`), courte description, liens de contact (zone `links`) et jusqu'à trois colonnes de liens (zone `columns`, colonnes repérées par la classe `qc-nav-footer-column`). Trois colonnes à partir de 768 px, une en dessous. Suit le thème sombre. Disponible aussi en composant Svelte (`NavFooter.svelte`).
 - **Liens vers les médias sociaux** : classes `qc-social-<réseau>` (11 réseaux) qui ajoutent l'icône décorative du réseau devant le texte du lien.
+- **Étiquettes** (`qc-tag`, nouveau composant) : étiquette de navigation (un lien, vers une page interne ou, dans `qc-external-link`, vers un autre site) et étiquette avec suppression (attribut `removable`), qui émet l'événement `qc-remove` (`detail : { value, label }`) sans se retirer elle-même. Libellé sur deux lignes au plus, puis ellipse. Nom accessible par défaut en français ou en anglais selon la langue de la page, remplaçable par `aria-label`. Classe `qc-tag-group` pour un groupe d'étiquettes : côte à côte, retour à la ligne au besoin, 8 px entre elles dans les deux axes. Suit le thème sombre. Disponible aussi en composant Svelte (`Tag.svelte`).
 
 ### Modifié
 - **Build/doc** : modification du calcul de la version affichée dans la doc, intégrant la dernière entrée du CHANGELOG.md.

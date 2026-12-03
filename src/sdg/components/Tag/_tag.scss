@@ -1,0 +1,205 @@
+@use "qc-sdg-lib" as *;
+
+// Étiquette (qc-tag).
+// Deux arbres de style : le bouton de l'étiquette avec suppression vit dans le
+// shadow DOM (web component) ou dans le DOM de l'application (Svelte) ; le lien
+// de l'étiquette de navigation est du contenu fourni par l'intégrateur (light
+// DOM slotté). Les règles du lien ciblent donc qc-tag ET .qc-tag.
+
+$tag-label-max-width: rem(288); // aucun token de largeur existant
+$tag-min-height: token-value(spacer, 5);
+$tag-padding-x: token-value(spacer, xs);
+
+@mixin tag-surface() {
+  box-sizing: content-box;
+  max-width: $tag-label-max-width;
+  margin: 0;
+  background-color: token-value(color, blue, pale);
+  color: token-value(color, blue, piv);
+  @include content-font(sm, semi-bold, 1);
+  text-align: start;
+  text-decoration: none;
+  border-radius: 0;
+
+  &:focus-visible {
+    outline: 2px solid token-value(color, blue, light);
+    outline-offset: 2px;
+  }
+}
+
+// Libellé sur deux lignes au plus, puis ellipse.
+@mixin tag-clamp() {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+qc-tag,
+.qc-tag {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+// Groupe d'étiquettes : côte à côte, retour à la ligne au besoin, même espace
+// dans les deux axes (modèle .qc-button-group). Centrées comme une étiquette
+// seule (vertical-align: middle).
+.qc-tag-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: token-value(spacer, xs);
+}
+
+// Étiquette de navigation : le lien occupe toute l'étiquette.
+// L'espace autour du libellé est porté par une bordure transparente (sur le
+// fond) plutôt que par un padding : overflow coupe au bord du padding, ce qui
+// cache la troisième ligne que l'ellipse laisserait voir dans un padding.
+qc-tag a,
+.qc-tag a {
+  @include tag-surface();
+  @include tag-clamp();
+  min-width: calc(#{token-value(spacer, 7)} - 2 * #{$tag-padding-x});
+  border: solid transparent;
+  border-width: calc((#{$tag-min-height} - 1lh) / 2) $tag-padding-x;
+
+  // Bordure de survol de 1 px, intérieure : la taille ne change pas. Un contour
+  // plutôt qu'une bordure, déjà prise par l'espace transparent autour du libellé.
+  outline: 1px solid transparent;
+  outline-offset: -1px;
+
+  // Le même contour sert d'anneau de focus : la transition ne vaut qu'au survol,
+  // pour que l'anneau apparaisse et disparaisse sans transition.
+  &:hover {
+    outline-color: token-value(color, blue, light);
+    transition: outline-color 0.25s linear;
+  }
+
+  &:focus-visible {
+    transition: none;
+  }
+
+  // Ni couleur de lien visité ni couleur de lien actif (cas non pris en charge).
+  &:visited,
+  &:active {
+    color: token-value(color, blue, piv);
+  }
+
+  // Contraste élevé : une bordure prendrait la couleur du texte, et un padding
+  // laisserait voir la troisième ligne. On garde la bordure, en couleur système
+  // du fond, et la limite visible est le contour de 1 px.
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+    background-color: Canvas;
+    color: LinkText;
+    border-color: Canvas;
+    outline-color: LinkText;
+
+    &:visited,
+    &:hover,
+    &:focus,
+    &:active {
+      color: LinkText;
+    }
+
+    &:hover,
+    &:focus-visible {
+      outline-color: Highlight;
+    }
+  }
+}
+
+// Étiquette avec suppression : un seul bouton natif.
+.qc-tag-removable {
+  @include tag-surface();
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  max-width: calc(#{$tag-label-max-width} + 3 * #{$tag-padding-x} + #{rem(20)});
+  min-height: $tag-min-height;
+  // La bordure de 1 px est comprise dans l'espacement de la maquette.
+  padding: calc((#{$tag-min-height} - 1lh) / 2 - 1px) calc(#{$tag-padding-x} - 1px);
+  border: 1px solid transparent; // visible en contraste élevé (forced-colors)
+  cursor: pointer;
+  appearance: none;
+  transition: border-color 0.25s linear;
+
+  &:hover {
+    border-color: token-value(color, blue, light);
+  }
+
+  // Contraste élevé : mêmes repères que le lien, en couleurs système fixées (sans
+  // elles, chaque navigateur impose les siennes). La limite visible est la bordure.
+  @media (forced-colors: active) {
+    forced-color-adjust: none;
+    background-color: Canvas;
+    color: ButtonText;
+    border-color: ButtonText;
+
+    &:hover {
+      border-color: Highlight;
+    }
+
+    &:focus-visible {
+      outline-color: Highlight;
+    }
+  }
+
+  .qc-tag-label {
+    @include tag-clamp();
+    min-width: 0;
+    max-width: $tag-label-max-width;
+  }
+
+  // Icône de suppression (close), en police : aucun décalage au chargement.
+  &::after {
+    @include icon-font-base();
+    content: '\e5cd'; // close
+    content: '\e5cd' / ''; // décoratif : hors du nom accessible du bouton
+    flex-shrink: 0;
+    margin-inline-start: $tag-padding-x;
+    font-size: rem(20);
+    font-variation-settings: 'wght' 500, 'opsz' 40, 'FILL' 0, 'GRAD' 0;
+  }
+}
+
+// Avant l'upgrade des web components, l'étiquette garde sa taille finale
+// (mesurée avec le bundle retardé : aucun décalage).
+
+// Étiquette avec suppression : le libellé n'est encore que du texte. On lui
+// donne la boîte du bouton, avec la place du X à droite.
+qc-tag[removable]:not(:defined) {
+  display: -webkit-inline-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+  max-width: calc(#{$tag-label-max-width} + 3 * #{$tag-padding-x} + #{rem(20)});
+  padding: calc((#{$tag-min-height} - 1lh) / 2) calc(2 * #{$tag-padding-x} + #{rem(20)}) calc((#{$tag-min-height} - 1lh) / 2) $tag-padding-x;
+  @include content-font(sm, semi-bold, 1);
+  visibility: hidden;
+}
+
+// Étiquette vers un autre site : l'icône de lien externe, posée avant
+// l'upgrade après le lien (hors de l'étiquette), entre dans le lien à
+// l'upgrade. On la retire et on réserve sa place (1em + 4px, voir _links.scss).
+qc-tag qc-external-link:not(:defined) {
+  &::after {
+    display: none;
+  }
+
+  a {
+    border-right-width: calc(#{$tag-padding-x} + 1em + 4px);
+  }
+}
+
+// Zone de contenu vide : rien n'est affiché, pas même le bouton et son X (ni dans
+// l'ordre de tabulation). Web component sans enfant ; composant Svelte sans libellé.
+qc-tag[removable]:empty,
+.qc-tag-removable:has(> .qc-tag-label:empty) {
+  display: none;
+}

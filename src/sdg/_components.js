@@ -17,4 +17,5 @@ export * from './components/ChoiceGroup/ToggleSwitchGroupWC.svelte'
 export * from './components/DropdownList/SelectWC.svelte'
 export * from './components/Tooltip/TooltipWC.svelte'
 export * from './components/Table/TableWC.svelte'
+export * from './components/Tag/TagWC.svelte'
 

@@ -1,0 +1,45 @@
+<!-- Fixture baseline de l'étiquette (<qc-tag>) : le web component posé en HTML statique.
+     Un cas par exemple de la doc (_tag.html), avec le même code, dans le même ordre.
+     Le test joue la fixture à la largeur bureau et à la largeur mobile. Le snapshot est
+     partagé avec le test svelte (même nom de capture). -->
+<style>
+  .tag-cas {
+    margin-top: var(--qc-spacer-md);
+    margin-bottom: var(--qc-spacer-sm);
+  }
+</style>
+
+<h2 class="qc-heading-xs tag-cas">Étiquette de navigation</h2>
+<div id="cas-navigation">
+  <qc-tag><a href="/sujet">Étiquette</a></qc-tag>
+</div>
+
+<h2 class="qc-heading-xs tag-cas">Étiquette de navigation vers un autre site</h2>
+<div id="cas-externe">
+  <qc-tag><qc-external-link><a href="https://www.exemple.gouv.qc.ca">Étiquette</a></qc-external-link></qc-tag>
+</div>
+
+<h2 class="qc-heading-xs tag-cas">Étiquette avec suppression</h2>
+<div id="cas-suppression">
+  <qc-tag removable value="etiquette">Étiquette</qc-tag>
+</div>
+
+<h2 class="qc-heading-xs tag-cas">Groupe d’étiquettes</h2>
+<div id="cas-groupe" class="qc-tag-group">
+  <qc-tag removable value="06">Montréal</qc-tag>
+  <qc-tag removable value="03">Capitale-Nationale</qc-tag>
+  <qc-tag removable value="13">Laval</qc-tag>
+  <qc-tag removable value="16">Montérégie</qc-tag>
+  <qc-tag removable value="15">Laurentides</qc-tag>
+  <qc-tag removable value="14">Lanaudière</qc-tag>
+  <qc-tag removable value="05">Estrie</qc-tag>
+  <qc-tag removable value="07">Outaouais</qc-tag>
+  <qc-tag removable value="12">Chaudière-Appalaches</qc-tag>
+  <qc-tag removable value="17">Centre-du-Québec</qc-tag>
+</div>
+
+<h2 class="qc-heading-xs tag-cas">Libellé long</h2>
+<div id="cas-long" class="qc-tag-group">
+  <qc-tag><a href="/sujet">Étiquette avec un très long libellé qui dépasse deux lignes : la fin est coupée et remplacée par des points de suspension</a></qc-tag>
+  <qc-tag removable>Étiquette avec un très long libellé qui dépasse deux lignes : la fin est coupée et remplacée par des points de suspension</qc-tag>
+</div>

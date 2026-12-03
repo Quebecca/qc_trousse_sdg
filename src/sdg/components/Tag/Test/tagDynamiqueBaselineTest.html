@@ -1,0 +1,217 @@
+<!-- Fixture de comportement de l'étiquette (<qc-tag>) dans une application : l'état
+     appartient à l'application (liste de filtres, attributs, libellés), le web
+     component ne fait que l'afficher et émettre qc-remove.
+     Miroir de TagDynamiqueSvelteTest.svelte : mêmes conteneurs (id), mêmes boutons,
+     même effet. Les tests passent par ces boutons, jamais par un script qui crée des
+     qc-tag, pour que la suite Svelte teste bien le composant Svelte.
+     Lisibilité : une section par sujet, ses étiquettes dans un qc-tag-group, ses
+     boutons de commande juste dessous dans un qc-button-group. -->
+<style>
+  .tag-cas {
+    margin-top: var(--qc-spacer-md);
+    margin-bottom: var(--qc-spacer-sm);
+  }
+  .qc-button-group {
+    margin-top: var(--qc-spacer-sm);
+  }
+</style>
+
+<h2 class="qc-heading-xs tag-cas">Liste de filtres</h2>
+<p>L’application garde la liste et retire l’étiquette cliquée.</p>
+<div id="cas-liste" class="qc-tag-group"></div>
+<div class="qc-button-group qc-compact">
+  <button type="button" id="ajouter" class="qc-button qc-secondary qc-compact">Ajouter Lévis</button>
+</div>
+
+<h2 class="qc-heading-xs tag-cas">Gestionnaire de clic transmis</h2>
+<div class="qc-tag-group">
+  <div id="dyn-onclick">
+    <qc-tag removable value="sherbrooke" onclick="window.journalTag.push('onclick')">Sherbrooke</qc-tag>
+  </div>
+</div>
+
+<h2 class="qc-heading-xs tag-cas">aria-label après le montage</h2>
+<p>Montréal : aria-label au montage. Laval : aucun au montage. Rimouski : aria-label vide. Gaspé : aria-label au montage, retiré par le bouton.</p>
+<div class="qc-tag-group">
+  <div id="dyn-aria">
+    <qc-tag removable aria-label="Retirer la région : Montréal">Montréal</qc-tag>
+  </div>
+  <div id="dyn-aria-ajout">
+    <qc-tag removable>Laval</qc-tag>
+  </div>
+  <div id="dyn-aria-vide">
+    <qc-tag removable aria-label="">Rimouski</qc-tag>
+  </div>
+  <div id="dyn-aria-retrait">
+    <qc-tag removable aria-label="Retirer la ville : Gaspé">Gaspé</qc-tag>
+  </div>
+</div>
+<div class="qc-button-group qc-compact">
+  <button type="button" id="modifier-aria" class="qc-button qc-secondary qc-compact">Modifier les aria-label</button>
+  <button type="button" id="retirer-aria" class="qc-button qc-secondary qc-compact">Retirer l’aria-label</button>
+</div>
+
+<h2 class="qc-heading-xs tag-cas">Libellé</h2>
+<p>Québec : libellé modifié par le bouton. Sept-Îles : balise HTML dans le libellé. Dernière étiquette : caractères spéciaux.</p>
+<div class="qc-tag-group">
+  <div id="dyn-libelle">
+    <qc-tag removable>Québec</qc-tag>
+  </div>
+  <div id="dyn-html">
+    <qc-tag removable><strong>Sept-Îles</strong></qc-tag>
+  </div>
+  <div id="dyn-caracteres">
+    <qc-tag removable>Rivière-du-Loup &amp; « Bas » &lt;Saint-Laurent&gt;</qc-tag>
+  </div>
+</div>
+<div class="qc-button-group qc-compact">
+  <button type="button" id="modifier-libelle" class="qc-button qc-secondary qc-compact">Modifier le libellé</button>
+</div>
+
+<h2 class="qc-heading-xs tag-cas">value</h2>
+<p>Baie-Comeau : value modifiée par le bouton. Alma : value vide, le libellé sert de valeur.</p>
+<div class="qc-tag-group">
+  <div id="dyn-value-modifiee">
+    <qc-tag removable value="baie-comeau-avant">Baie-Comeau</qc-tag>
+  </div>
+  <div id="dyn-value-vide">
+    <qc-tag removable value="">Alma</qc-tag>
+  </div>
+</div>
+<div class="qc-button-group qc-compact">
+  <button type="button" id="modifier-value" class="qc-button qc-secondary qc-compact">Modifier la value</button>
+</div>
+
+<h2 class="qc-heading-xs tag-cas">removable</h2>
+<p>Gatineau : ni removable ni lien (cas que le contrat ne définit pas : le texte s’affiche sans habillage). Le bouton pose removable après le montage et ne doit rien changer. Lévis : removable="false" active quand même la suppression.</p>
+<div class="qc-tag-group">
+  <div id="dyn-removable">
+    <qc-tag>Gatineau</qc-tag>
+  </div>
+  <div id="dyn-removable-false">
+    <qc-tag removable="false">Lévis</qc-tag>
+  </div>
+</div>
+<div class="qc-button-group qc-compact">
+  <button type="button" id="poser-removable" class="qc-button qc-secondary qc-compact">Poser removable</button>
+</div>
+
+<h2 class="qc-heading-xs tag-cas">Contenu vide</h2>
+<p>Une étiquette sans texte ne s’affiche pas : quatre cas vides, plus Matane, vidée par le bouton.</p>
+<div class="qc-tag-group">
+  <div id="dyn-vide-navigation"><qc-tag></qc-tag></div>
+  <div id="dyn-vide-suppression"><qc-tag removable></qc-tag></div>
+  <div id="dyn-espaces-navigation"><qc-tag> </qc-tag></div>
+  <div id="dyn-espaces-suppression"><qc-tag removable>
+</qc-tag></div>
+  <div id="dyn-devient-vide"><qc-tag removable>Matane</qc-tag></div>
+</div>
+<div class="qc-button-group qc-compact">
+  <button type="button" id="vider-libelle" class="qc-button qc-secondary qc-compact">Vider le libellé</button>
+</div>
+
+<h2 class="qc-heading-xs tag-cas">Cas non pris en charge</h2>
+<p>Lien et suppression ensemble, disabled, aria-pressed, lien visité et jamais visité : les tests documentent le comportement réel.</p>
+<div class="qc-tag-group">
+  <div id="nc-lien-supprimable">
+    <qc-tag removable><a href="#lien-supprimable">Lien et suppression</a></qc-tag>
+  </div>
+  <div id="nc-desactive">
+    <qc-tag removable disabled>Rouyn-Noranda</qc-tag>
+  </div>
+  <div id="nc-selectionne">
+    <qc-tag removable aria-pressed="true">Val-d’Or</qc-tag>
+  </div>
+  <div id="nc-visite">
+    <qc-tag><a href="#lien-visite">Sujet</a></qc-tag>
+  </div>
+  <div id="nc-jamais-visite">
+    <qc-tag><a href="#lien-jamais-visite">Sujet</a></qc-tag>
+  </div>
+</div>
+
+<h2 class="qc-heading-xs tag-cas">Langue de la page</h2>
+<p>Le premier bouton passe la page en anglais et ajoute une étiquette à la première zone ; le second retire la langue de la page et ajoute une étiquette à la seconde. Les deux zones sont dans un même groupe : tout ajout ou retrait se fait dans un qc-tag-group.</p>
+<div class="qc-tag-group">
+  <div id="cas-langue" class="qc-tag-group"></div>
+  <div id="cas-langue-absente" class="qc-tag-group"></div>
+</div>
+<div class="qc-button-group qc-compact">
+  <button type="button" id="ajouter-en" class="qc-button qc-secondary qc-compact">Passer la page en anglais et ajouter une étiquette</button>
+  <button type="button" id="ajouter-sans-langue" class="qc-button qc-secondary qc-compact">Retirer la langue de la page et ajouter une étiquette</button>
+</div>
+
+<script>
+  window.journalTag = [];
+
+  // L'application garde la liste des filtres et retire l'étiquette à qc-remove.
+  let filtres = [
+    {value: '06', label: 'Montréal'},
+    {value: '03', label: 'Capitale-Nationale'},
+    {value: '13', label: 'Laval'},
+  ];
+  const liste = document.getElementById('cas-liste');
+
+  function afficher() {
+    liste.replaceChildren(...filtres.map(filtre => {
+      const tag = document.createElement('qc-tag');
+      tag.setAttribute('removable', '');
+      tag.setAttribute('value', filtre.value);
+      tag.textContent = filtre.label;
+      return tag;
+    }));
+  }
+
+  liste.addEventListener('qc-remove', event => {
+    filtres = filtres.filter(filtre => filtre.value !== event.detail.value);
+    afficher();
+  });
+
+  document.getElementById('ajouter').addEventListener('click', () => {
+    filtres = [...filtres, {value: 'levis', label: 'Lévis'}];
+    afficher();
+  });
+
+  document.getElementById('modifier-aria').addEventListener('click', () => {
+    document.querySelector('#dyn-aria qc-tag').setAttribute('aria-label', 'Retirer la ville : Montréal');
+    document.querySelector('#dyn-aria-ajout qc-tag').setAttribute('aria-label', 'Retirer la ville : Laval');
+  });
+
+  document.getElementById('modifier-libelle').addEventListener('click', () => {
+    document.querySelector('#dyn-libelle qc-tag').textContent = 'Lévis';
+  });
+
+  document.getElementById('vider-libelle').addEventListener('click', () => {
+    document.querySelector('#dyn-devient-vide qc-tag').textContent = ' ';
+  });
+
+  document.getElementById('poser-removable').addEventListener('click', () => {
+    document.querySelector('#dyn-removable qc-tag').setAttribute('removable', '');
+  });
+
+  document.getElementById('ajouter-en').addEventListener('click', () => {
+    document.documentElement.lang = 'en';
+    const tag = document.createElement('qc-tag');
+    tag.setAttribute('removable', '');
+    tag.textContent = 'Montreal';
+    document.getElementById('cas-langue').append(tag);
+  });
+
+  document.getElementById('retirer-aria').addEventListener('click', () => {
+    document.querySelector('#dyn-aria-retrait qc-tag').removeAttribute('aria-label');
+  });
+
+  document.getElementById('modifier-value').addEventListener('click', () => {
+    document.querySelector('#dyn-value-modifiee qc-tag').setAttribute('value', 'baie-comeau-apres');
+  });
+
+  document.getElementById('ajouter-sans-langue').addEventListener('click', () => {
+    document.documentElement.removeAttribute('lang');
+    const tag = document.createElement('qc-tag');
+    tag.setAttribute('removable', '');
+    tag.textContent = 'Montréal';
+    document.getElementById('cas-langue-absente').append(tag);
+  });
+
+  afficher();
+</script>

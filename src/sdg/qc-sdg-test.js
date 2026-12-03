@@ -15,3 +15,5 @@ export * from "./components/Notice/Test/NoticeSvelteTest.svelte";
 export * from "./components/NavFooter/Test/NavFooterSvelteTest.svelte";
 export * from "./components/ToTop/Test/ToTopSvelteTest.svelte";
 export * from "./components/Table/Test/TableSvelteTest.svelte";
+export * from "./components/Tag/Test/TagSvelteTest.svelte";
+export * from "./components/Tag/Test/TagDynamiqueSvelteTest.svelte";
