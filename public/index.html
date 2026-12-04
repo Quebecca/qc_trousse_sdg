@@ -2119,8 +2119,17 @@ Un espacement de 8 px est appliqué horizontalement et verticalement entre les p
 </qc-doc-exemple>
 
 <h4>Groupe d’étiquettes</h4>
+<p>
+  <a href="#"
+     id="qc-tag-restaurer"
+     hidden
+  >
+    Restaurer les étiquettes
+  </a>
+</p>
+
 <qc-doc-exemple caption="Exemple de groupe d’étiquettes : 8&nbsp;px entre les étiquettes, à l’horizontale et à la verticale.">
-  <div class="qc-tag-group">
+  <div class="qc-tag-group" id="qc-tag-groupe-exemple">
     <qc-tag removable value="06">Montréal</qc-tag>
     <qc-tag removable value="03">Capitale-Nationale</qc-tag>
     <qc-tag removable value="13">Laval</qc-tag>
@@ -2133,6 +2142,30 @@ Un espacement de 8 px est appliqué horizontalement et verticalement entre les p
     <qc-tag removable value="17">Centre-du-Québec</qc-tag>
   </div>
 </qc-doc-exemple>
+
+<p>L’étiquette ne se retire pas d’elle-même. Dans cet exemple, le script ci-dessous écoute
+  <code>qc-remove</code> sur le groupe et retire l’étiquette cliquée ; le lien « Restaurer les
+  étiquettes » remet le groupe dans son état initial.</p>
+<script id="qc-tag-retrait-exemple">
+  const groupeEtiquettes = document.getElementById('qc-tag-groupe-exemple');
+  const lienRestaurer = document.getElementById('qc-tag-restaurer');
+  const etiquettesInitiales = [...groupeEtiquettes.children];
+
+  // Clic sur une étiquette avec suppression : l’intégrateur retire l’étiquette.
+  groupeEtiquettes.addEventListener('qc-remove', (event) => {
+    event.target.remove();
+    lienRestaurer.hidden = false;
+  });
+
+  // Remet toutes les étiquettes du groupe.
+  lienRestaurer.addEventListener('click', (event) => {
+    event.preventDefault();
+    groupeEtiquettes.replaceChildren(...etiquettesInitiales);
+    lienRestaurer.hidden = true;
+  });
+</script>
+<qc-code target-id="qc-tag-retrait-exemple"
+         language="javascript"></qc-code>
 
 <h4>Libellé long</h4>
 <qc-doc-exemple caption="Exemple de libellé long : deux lignes au plus, puis il est coupé.">
@@ -2159,8 +2192,11 @@ Un espacement de 8 px est appliqué horizontalement et verticalement entre les p
       <td>removable</td>
       <td>na</td>
       <td></td>
-      <td>Étiquette avec suppression. Lu au montage seulement. Seule la présence compte :
-        <code>removable="false"</code> l’active aussi.</td>
+      <td>Étiquette avec suppression. Fait deux choses : ajoute un X à l’étiquette et émet
+        l’événement <code>qc-remove</code> au clic. C’est tout : l’étiquette n’est pas retirée au
+        clic, c’est à l’intégrateur de l’implémenter (voir l’exemple « Groupe d’étiquettes »). Lu au
+        montage seulement. Seule la présence compte : <code>removable="false"</code> l’active
+        aussi.</td>
     </tr>
     <tr>
       <td>aria-label</td>
@@ -2194,7 +2230,7 @@ Un espacement de 8 px est appliqué horizontalement et verticalement entre les p
       <td>qc-remove</td>
       <td>Émis au clic sur une étiquette avec suppression (<code>detail : { value, label }</code>,
         <code>bubbles</code>, <code>composed</code>). L’étiquette ne se retire pas d’elle-même :
-        l’application la retire.</td>
+        c’est à l’intégrateur de l’implémenter (voir l’exemple « Groupe d’étiquettes »).</td>
     </tr>
   </table>
 </qc-table>
