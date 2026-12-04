@@ -314,3 +314,17 @@ $heading-scale-names: map.keys(map.get(tokens.$lg-tokens, font, size, heading));
 }
 
 
+
+// Liste sans puces ni numéros, sans retrait et sans marge, ni sur la liste ni
+// entre les éléments : rendu identique à des <br>, avec la sémantique d'une liste.
+@mixin qc-list-unstyled() {
+  list-style: none;
+  margin-top: 0;
+  margin-bottom: 0;
+  padding-left: 0;
+
+  > li {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+}

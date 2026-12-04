@@ -1,0 +1,62 @@
+<!-- Fixture baseline des coordonnées (<qc-contact>, <qc-contact-item>) : les web components
+     posés en HTML statique. Un cas par exemple de la doc (_contact.html), avec le même code,
+     dans le même ordre. Le test joue la fixture à la largeur bureau et à la largeur mobile.
+     Le snapshot est partagé avec le test svelte (même nom de capture). -->
+<style>
+  .contact-cas {
+    margin-top: var(--qc-spacer-md);
+    margin-bottom: var(--qc-spacer-sm);
+  }
+</style>
+
+<h2 class="qc-heading-xs contact-cas">Bloc de coordonnées</h2>
+<div id="cas-bloc">
+  <qc-contact title="Joindre le ministère de l’Exemple">
+    <qc-contact-item type="person">Geneviève Tremblay-Bouchard<br>Responsable des renseignements</qc-contact-item>
+    <qc-contact-item type="date">Du lundi au vendredi</qc-contact-item>
+    <qc-contact-item type="hours">De 8&nbsp;h&nbsp;30 à 16&nbsp;h&nbsp;30</qc-contact-item>
+    <qc-contact-item type="phone"><a href="tel:+1-418-555-0100">418 555-0100</a></qc-contact-item>
+    <qc-contact-item type="fax">418 555-0101</qc-contact-item>
+    <qc-contact-item type="address">900, boulevard René-Lévesque Est, 2e étage<br>Québec (Québec)&nbsp;&nbsp;G1R&nbsp;2B5</qc-contact-item>
+    <qc-contact-item type="email"><a href="mailto:renseignements.generaux@exemple.gouv.qc.ca">renseignements.generaux@exemple.gouv.qc.ca</a></qc-contact-item>
+    <qc-contact-item type="website"><qc-external-link><a href="https://www.exemple.gouv.qc.ca">Site Web du ministère de l’Exemple</a></qc-external-link></qc-contact-item>
+  </qc-contact>
+</div>
+
+<h2 class="qc-heading-xs contact-cas">Plusieurs valeurs sous une même icône</h2>
+<div id="cas-valeurs">
+  <qc-contact title="Joindre le ministère de l’Exemple">
+    <qc-contact-item type="date">
+      <ul>
+        <li>Lundi, mardi, jeudi et vendredi : de 8&nbsp;h&nbsp;30 à 16&nbsp;h&nbsp;30</li>
+        <li>Mercredi : de 10&nbsp;h à 16&nbsp;h&nbsp;30</li>
+      </ul>
+    </qc-contact-item>
+    <qc-contact-item type="phone">
+      <ul>
+        <li><a href="tel:+1-418-555-0100">418 555-0100</a></li>
+        <li>Sans frais : <a href="tel:+1-877-555-0100">1 877 555-0100</a></li>
+        <li>Téléscripteur (ATS) : <a href="tel:+1-800-555-0199">1 800 555-0199</a></li>
+      </ul>
+    </qc-contact-item>
+    <qc-contact-item type="email"><a href="mailto:info@exemple.gouv.qc.ca">info@exemple.gouv.qc.ca</a></qc-contact-item>
+  </qc-contact>
+</div>
+
+<h2 class="qc-heading-xs contact-cas">Plusieurs adresses</h2>
+<div id="cas-adresses">
+  <qc-contact title="Joindre le ministère de l’Exemple">
+    <qc-contact-item type="address">
+      <p><strong>Bureau de Québec</strong><br>900, boulevard René-Lévesque Est<br>Québec (Québec)&nbsp;&nbsp;G1R&nbsp;2B5</p>
+      <p><strong>Bureau de Montréal</strong><br>500, rue Sherbrooke Ouest, bureau 1200<br>Montréal (Québec)&nbsp;&nbsp;H3A&nbsp;3C6</p>
+    </qc-contact-item>
+  </qc-contact>
+</div>
+
+<h2 class="qc-heading-xs contact-cas">Contenu long</h2>
+<div id="cas-long">
+  <qc-contact title="Joindre le ministère de l’Exemple">
+    <qc-contact-item type="email"><a href="mailto:service.aux.entreprises.et.aux.organismes@exemple.gouv.qc.ca">service.aux.entreprises.et.aux.organismes@exemple.gouv.qc.ca</a></qc-contact-item>
+    <qc-contact-item type="website"><qc-external-link><a href="https://entreprises.exemple.gouv.qc.ca">Portail des services en ligne du ministère de l’Exemple pour les entreprises et les organismes</a></qc-external-link></qc-contact-item>
+  </qc-contact>
+</div>

@@ -18,4 +18,6 @@ export * from './components/DropdownList/SelectWC.svelte'
 export * from './components/Tooltip/TooltipWC.svelte'
 export * from './components/Table/TableWC.svelte'
 export * from './components/Tag/TagWC.svelte'
+export * from './components/Contact/ContactWC.svelte'
+export * from './components/Contact/ContactItemWC.svelte'
 

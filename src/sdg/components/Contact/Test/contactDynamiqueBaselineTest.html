@@ -1,0 +1,143 @@
+<!-- Fixture de comportement des coordonnées (<qc-contact>, <qc-contact-item>) : cas
+     limites des attributs et du contenu, changements après le montage, cas non pris
+     en charge. Miroir de ContactDynamiqueSvelteTest.svelte : mêmes conteneurs (id),
+     mêmes boutons, même effet. Les tests passent par ces boutons, jamais par un script
+     qui crée des qc-contact, pour que la suite Svelte teste bien le composant Svelte. -->
+<style>
+  .contact-cas {
+    margin-top: var(--qc-spacer-md);
+    margin-bottom: var(--qc-spacer-sm);
+  }
+  .qc-button-group {
+    margin-top: var(--qc-spacer-sm);
+  }
+</style>
+
+<h2 class="qc-heading-xs contact-cas">Niveau du titre</h2>
+<div id="cas-header-h3"><qc-contact title="Niveau h3" header="h3"><qc-contact-item type="phone">418 555-0100</qc-contact-item></qc-contact></div>
+<div id="cas-header-invalide"><qc-contact title="Niveau invalide" header="h7"><qc-contact-item type="phone">418 555-0100</qc-contact-item></qc-contact></div>
+<div id="cas-header-vide"><qc-contact title="Niveau vide" header=""><qc-contact-item type="phone">418 555-0100</qc-contact-item></qc-contact></div>
+
+<h2 class="qc-heading-xs contact-cas">Titre</h2>
+<div id="cas-sans-titre"><qc-contact><qc-contact-item type="phone">418 555-0100</qc-contact-item></qc-contact></div>
+<div id="cas-titre-html"><qc-contact title="Titre &lt;em&gt;brut&lt;/em&gt;"><qc-contact-item type="phone">418 555-0100</qc-contact-item></qc-contact></div>
+
+<h2 class="qc-heading-xs contact-cas">Type et libellé</h2>
+<div id="cas-types">
+  <qc-contact title="Types">
+    <qc-contact-item id="type-inconnu" type="inconnu">Type inconnu</qc-contact-item>
+    <qc-contact-item id="type-absent">Type absent</qc-contact-item>
+    <qc-contact-item id="type-vide" type="">Type vide</qc-contact-item>
+    <qc-contact-item id="label" type="phone" label="Téléphone du bureau">418 555-0100</qc-contact-item>
+    <qc-contact-item id="label-sans-type" label="Libellé seul">Sans type</qc-contact-item>
+  </qc-contact>
+</div>
+
+<h2 class="qc-heading-xs contact-cas">Zones vides</h2>
+<div id="cas-element-vide">
+  <qc-contact title="Élément vide">
+    <qc-contact-item type="phone">418 555-0100</qc-contact-item>
+    <qc-contact-item type="fax"></qc-contact-item>
+    <qc-contact-item type="email">   </qc-contact-item>
+    <qc-contact-item type="address">900, boulevard René-Lévesque Est</qc-contact-item>
+  </qc-contact>
+</div>
+<div id="cas-bloc-vide"><qc-contact title="Bloc vide"></qc-contact></div>
+
+<h2 class="qc-heading-xs contact-cas">Changements après le montage</h2>
+<div id="dyn">
+  <qc-contact id="dyn-bloc" title="Titre initial">
+    <qc-contact-item id="dyn-type" type="phone">418 555-0100</qc-contact-item>
+    <qc-contact-item id="dyn-type-ajout">Sans type au montage</qc-contact-item>
+    <qc-contact-item id="dyn-aria" type="email" label="Courriel initial">info@exemple.gouv.qc.ca</qc-contact-item>
+    <qc-contact-item id="dyn-vider" type="hours">De 8 h 30 à 16 h 30</qc-contact-item>
+    <qc-contact-item id="dyn-remplir" type="date"></qc-contact-item>
+  </qc-contact>
+</div>
+<div class="qc-button-group qc-compact">
+  <button type="button" id="changer-titre" class="qc-button qc-secondary qc-compact">Changer le titre et le niveau</button>
+  <button type="button" id="changer-type" class="qc-button qc-secondary qc-compact">Changer les types</button>
+  <button type="button" id="changer-aria" class="qc-button qc-secondary qc-compact">Changer le libellé</button>
+  <button type="button" id="changer-contenu" class="qc-button qc-secondary qc-compact">Vider et remplir</button>
+  <button type="button" id="ajouter-element" class="qc-button qc-secondary qc-compact">Ajouter un élément</button>
+  <button type="button" id="retirer-element" class="qc-button qc-secondary qc-compact">Retirer le premier élément</button>
+  <button type="button" id="retirer-titre" class="qc-button qc-secondary qc-compact">Retirer le titre</button>
+</div>
+
+<h2 class="qc-heading-xs contact-cas">Langue de la page</h2>
+<div id="dyn-langue"><qc-contact title="Langue"></qc-contact></div>
+<div class="qc-button-group qc-compact">
+  <button type="button" id="ajouter-anglais" class="qc-button qc-secondary qc-compact">Ajouter en anglais</button>
+  <button type="button" id="ajouter-sans-langue" class="qc-button qc-secondary qc-compact">Ajouter sans langue</button>
+</div>
+
+<h2 class="qc-heading-xs contact-cas">Cas non pris en charge</h2>
+<div id="cas-autre-contenu">
+  <qc-contact title="Autre contenu"><p>Paragraphe hors élément</p><qc-contact-item type="phone">418 555-0100</qc-contact-item></qc-contact>
+</div>
+<div id="cas-hors-bloc">
+  <qc-contact-item type="phone">418 555-0100</qc-contact-item>
+</div>
+<div id="cas-liste-numerotee">
+  <qc-contact title="Liste numérotée">
+    <qc-contact-item type="phone">
+      <ol>
+        <li>418 555-0100</li>
+        <li>418 555-0101</li>
+      </ol>
+    </qc-contact-item>
+  </qc-contact>
+</div>
+<div id="cas-imbrique">
+  <qc-contact title="Bloc parent">
+    <qc-contact-item type="phone">418 555-0100</qc-contact-item>
+    <qc-contact title="Bloc imbriqué"><qc-contact-item type="email">info@exemple.gouv.qc.ca</qc-contact-item></qc-contact>
+  </qc-contact>
+</div>
+
+<script>
+  const element = id => document.getElementById(id);
+
+  element('changer-titre').addEventListener('click', () => {
+    element('dyn-bloc').setAttribute('title', 'Titre modifié');
+    element('dyn-bloc').setAttribute('header', 'h3');
+  });
+  element('changer-type').addEventListener('click', () => {
+    element('dyn-type').setAttribute('type', 'fax');
+    element('dyn-type-ajout').setAttribute('type', 'address');
+  });
+  element('changer-aria').addEventListener('click', () => {
+    element('dyn-aria').setAttribute('label', 'Courriel modifié');
+  });
+  element('changer-contenu').addEventListener('click', () => {
+    element('dyn-vider').textContent = '';
+    element('dyn-remplir').textContent = 'Du lundi au vendredi';
+  });
+  element('ajouter-element').addEventListener('click', () => {
+    const item = document.createElement('qc-contact-item');
+    item.setAttribute('type', 'website');
+    item.textContent = 'Élément ajouté';
+    element('dyn-bloc').append(item);
+  });
+  element('retirer-element').addEventListener('click', () => {
+    element('dyn-bloc').querySelector('qc-contact-item').remove();
+  });
+  element('retirer-titre').addEventListener('click', () => {
+    element('dyn-bloc').removeAttribute('title');
+  });
+
+  function ajouterDansLangue(texte) {
+    const item = document.createElement('qc-contact-item');
+    item.setAttribute('type', 'phone');
+    item.textContent = texte;
+    element('dyn-langue').querySelector('qc-contact').append(item);
+  }
+  element('ajouter-anglais').addEventListener('click', () => {
+    document.documentElement.lang = 'en';
+    ajouterDansLangue('418 555-0100 (en)');
+  });
+  element('ajouter-sans-langue').addEventListener('click', () => {
+    document.documentElement.removeAttribute('lang');
+    ajouterDansLangue('418 555-0100 (sans langue)');
+  });
+</script>

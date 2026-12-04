@@ -1,0 +1,113 @@
+@use "qc-sdg-lib" as *;
+
+// Coordonnées (qc-contact, qc-contact-item).
+// Deux arbres de style : le bloc et ses éléments vivent dans le shadow DOM (web
+// component) ou dans le DOM de l'application (Svelte) ; le contenu d'un élément
+// est fourni par l'intégrateur (light DOM slotté). Les règles du contenu ciblent
+// donc qc-contact-item ET .qc-contact-item-content.
+
+$contact-icon-size: token-value(spacer, md); // icône nm (24 px)
+
+qc-contact,
+qc-contact-item {
+  display: block;
+}
+
+.qc-contact {
+  box-sizing: border-box;
+  max-width: token-value(max-content-width);
+  margin-block: token-value(spacer, 7);
+  padding: token-value(spacer, md) token-value(spacer, sm);
+  // Bordure intérieure, comme le trait de la maquette : elle n'ajoute rien aux
+  // espacements. Un contour plutôt qu'une ombre, visible en contraste élevé.
+  outline: 1px solid token-value(color, grey, light);
+  outline-offset: -1px;
+  background-color: token-value(color, background);
+  color: token-value(color, text, primary);
+}
+
+.qc-contact-title {
+  margin: 0 0 token-value(spacer, md);
+  padding: 0;
+  font-family: token-value(font, family, content);
+  @include content-font(md, bold);
+  color: inherit;
+}
+
+// Espace entre deux éléments porté par chaque élément (sous le titre, sa marge
+// se fond dans celle du titre) : un élément vide, masqué, ne laisse pas d'espace.
+.qc-contact-item {
+  display: flex;
+  gap: token-value(spacer, xs);
+  margin-top: token-value(spacer, sm);
+  @include content-font(md);
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.qc-contact-item-icon {
+  display: flex;
+  flex-shrink: 0;
+  width: $contact-icon-size;
+  height: $contact-icon-size;
+
+  .qc-icon {
+    vertical-align: top;
+    line-height: 1;
+  }
+}
+
+.qc-contact-item-content {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+// Contenu slotté (light DOM) du web component et contenu Svelte.
+qc-contact-item,
+.qc-contact-item-content {
+  p {
+    margin: 0 0 token-value(spacer, md);
+  }
+
+  // Précision : semibold.
+  strong,
+  b {
+    font-weight: token-value(font, weight, semi-bold);
+  }
+
+  // Plusieurs valeurs : liste toujours sans style (comme qc-list-unstyled).
+  ul,
+  ol {
+    @include qc-list-unstyled();
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+// CLS : avant l'upgrade, le contenu brut prend déjà la place du rendu final
+// (masqué). Le titre vient de l'attribut : sa hauteur est réservée dans le padding
+// haut (padding, ligne du titre, espace sous le titre, moins la marge du premier
+// élément, qui ne se fond pas dans un padding).
+qc-contact {
+  @include qc-before-upgrade() {
+    box-sizing: border-box;
+    max-width: token-value(max-content-width);
+    margin-block: token-value(spacer, 7);
+    padding: calc(2 * #{token-value(spacer, md)} + #{token-value(line-height, md)} - #{token-value(spacer, sm)})
+      token-value(spacer, sm) token-value(spacer, md);
+  }
+}
+
+qc-contact-item {
+  @include qc-before-upgrade() {
+    margin-top: token-value(spacer, sm);
+    padding-left: calc(#{$contact-icon-size} + #{token-value(spacer, xs)});
+    overflow-wrap: anywhere;
+    @include content-font(md);
+  }
+}
