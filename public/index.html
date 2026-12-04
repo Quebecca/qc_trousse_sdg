@@ -55,6 +55,7 @@
   <ul>
     <li><a href='#alert'>Alerte générale</a></li>
     <li><a href='#notice'>Avis</a></li>
+    <li><a href='#contact'>Coordonnées</a></li>
     <li><a href='#tooltip'>Infobulles</a></li>
     <li><a href='#lozenge'>Pastille</a></li>
     <li><a href='#tag'>Étiquettes</a></li>
@@ -1068,6 +1069,26 @@
   </ol>
   <p>Lorem ipsum dolor sit amet</p>
 </qc-doc-exemple>
+
+<h3>Classes CSS</h3>
+<qc-table>
+  <table class="qc-striped">
+    <caption>Classes de listes</caption>
+    <thead>
+    <tr>
+      <th>Classe</th>
+      <th>Description</th>
+    </tr>
+    </thead>
+    <tr>
+      <td>qc-list-unstyled</td>
+      <td>Sur un <code>&lt;ul&gt;</code> ou un <code>&lt;ol&gt;</code> : liste sans puces ni numéros, sans
+        retrait et sans marge, ni sur la liste ni entre les éléments. Rendu identique à des
+        <code>&lt;br&gt;</code>, avec la sémantique d’une liste.</td>
+    </tr>
+  </table>
+</qc-table>
+
     <hr/>
     <h2 id="titre">Niveaux de titres</h2>
 <p>
@@ -1522,6 +1543,257 @@
 <h4>Zone d’ajout de contenu HTML</h4>
 
 <p>Ce composant n’a pas de slot nommé : le contenu s’ajoute directement dans la balise.</p>
+    <hr/>
+    <h2 id="contact">Coordonnées (qc-contact)</h2>
+
+<p>Le bloc de coordonnées présente les moyens de joindre un ministère, un organisme ou un service
+  (téléphone, adresse, courriel, heures d’ouverture). Chaque ligne est un élément de coordonnées
+  (<code>qc-contact-item</code>), propre au bloc. Voir la
+  <a href="https://design.quebec.ca/design/composants/coordonnees">fiche Coordonnées</a>.</p>
+
+
+<h3>Exemples</h3>
+
+<h4>Bloc de coordonnées</h4>
+<qc-doc-exemple caption="Exemple de bloc de coordonnées.">
+  <qc-contact title="Joindre le ministère de l’Exemple">
+    <qc-contact-item type="person">Geneviève Tremblay-Bouchard<br>Responsable des renseignements</qc-contact-item>
+    <qc-contact-item type="date">Du lundi au vendredi</qc-contact-item>
+    <qc-contact-item type="hours">De 8&nbsp;h&nbsp;30 à 16&nbsp;h&nbsp;30</qc-contact-item>
+    <qc-contact-item type="phone"><a href="tel:+1-418-555-0100">418 555-0100</a></qc-contact-item>
+    <qc-contact-item type="fax">418 555-0101</qc-contact-item>
+    <qc-contact-item type="address">900, boulevard René-Lévesque Est, 2e étage<br>Québec (Québec)&nbsp;&nbsp;G1R&nbsp;2B5</qc-contact-item>
+    <qc-contact-item type="email"><a href="mailto:renseignements.generaux@exemple.gouv.qc.ca">renseignements.generaux@exemple.gouv.qc.ca</a></qc-contact-item>
+    <qc-contact-item type="website"><qc-external-link><a href="https://www.exemple.gouv.qc.ca">Site Web du ministère de l’Exemple</a></qc-external-link></qc-contact-item>
+  </qc-contact>
+</qc-doc-exemple>
+
+<h4>Plusieurs valeurs sous une même icône</h4>
+<qc-doc-exemple caption="Exemple de valeurs multiples : une liste, un élément par valeur, l’icône n’est pas répétée.">
+  <qc-contact title="Joindre le ministère de l’Exemple">
+    <qc-contact-item type="date">
+      <ul>
+        <li>Lundi, mardi, jeudi et vendredi : de 8&nbsp;h&nbsp;30 à 16&nbsp;h&nbsp;30</li>
+        <li>Mercredi : de 10&nbsp;h à 16&nbsp;h&nbsp;30</li>
+      </ul>
+    </qc-contact-item>
+    <qc-contact-item type="phone">
+      <ul>
+        <li><a href="tel:+1-418-555-0100">418 555-0100</a></li>
+        <li>Sans frais : <a href="tel:+1-877-555-0100">1 877 555-0100</a></li>
+        <li>Téléscripteur (ATS) : <a href="tel:+1-800-555-0199">1 800 555-0199</a></li>
+      </ul>
+    </qc-contact-item>
+    <qc-contact-item type="email"><a href="mailto:info@exemple.gouv.qc.ca">info@exemple.gouv.qc.ca</a></qc-contact-item>
+  </qc-contact>
+</qc-doc-exemple>
+
+<h4>Plusieurs adresses</h4>
+<qc-doc-exemple caption="Exemple de plusieurs adresses : un paragraphe par adresse, précision en <code>&amp;lt;strong&amp;gt;</code>.">
+  <qc-contact title="Joindre le ministère de l’Exemple">
+    <qc-contact-item type="address">
+      <p><strong>Bureau de Québec</strong><br>900, boulevard René-Lévesque Est<br>Québec (Québec)&nbsp;&nbsp;G1R&nbsp;2B5</p>
+      <p><strong>Bureau de Montréal</strong><br>500, rue Sherbrooke Ouest, bureau 1200<br>Montréal (Québec)&nbsp;&nbsp;H3A&nbsp;3C6</p>
+    </qc-contact-item>
+  </qc-contact>
+</qc-doc-exemple>
+
+<h4>Contenu long</h4>
+<qc-doc-exemple caption="Exemple de contenu long : l’icône de lien externe reste collée au dernier mot.">
+  <qc-contact title="Joindre le ministère de l’Exemple">
+    <qc-contact-item type="email"><a href="mailto:service.aux.entreprises.et.aux.organismes@exemple.gouv.qc.ca">service.aux.entreprises.et.aux.organismes@exemple.gouv.qc.ca</a></qc-contact-item>
+    <qc-contact-item type="website"><qc-external-link><a href="https://entreprises.exemple.gouv.qc.ca">Portail des services en ligne du ministère de l’Exemple pour les entreprises et les organismes</a></qc-external-link></qc-contact-item>
+  </qc-contact>
+</qc-doc-exemple>
+
+<h3>Documentation technique</h3>
+
+<qc-table>
+  <table class="qc-striped component-attributes-description">
+    <caption>Attributs de qc-contact</caption>
+    <thead>
+    <tr>
+      <th>Nom</th>
+      <th>Valeur attendue</th>
+      <th>Valeur par défaut</th>
+      <th>Description</th>
+    </tr>
+    </thead>
+    <tr>
+      <td>title</td>
+      <td>Texte</td>
+      <td></td>
+      <td>Titre du bloc, en texte brut (sans HTML). Obligatoire : sans titre, rien n’est affiché
+        à sa place.</td>
+    </tr>
+    <tr>
+      <td>header</td>
+      <td>h1, h2, h3, h4, h5, h6</td>
+      <td>h2</td>
+      <td>Niveau du titre, selon la hiérarchie de la page. L’apparence ne change pas.
+        Valeur vide ou invalide : <code>h2</code>.</td>
+    </tr>
+  </table>
+</qc-table>
+
+<qc-table>
+  <table class="qc-striped component-attributes-description">
+    <caption>Attributs de qc-contact-item</caption>
+    <thead>
+    <tr>
+      <th>Nom</th>
+      <th>Valeur attendue</th>
+      <th>Valeur par défaut</th>
+      <th>Description</th>
+    </tr>
+    </thead>
+    <tr>
+      <td>type</td>
+      <td>date, hours, phone, fax, address, email, website, person</td>
+      <td></td>
+      <td>Type d’information. Il fournit l’icône et le libellé annoncé aux lecteurs d’écran (voir le
+        tableau des types). Absent, vide ou inconnu : pas d’icône ni de libellé.</td>
+    </tr>
+    <tr>
+      <td>label</td>
+      <td>Texte</td>
+      <td>Libellé du <code>type</code></td>
+      <td>Libellé de l’icône, annoncé avant le texte de la ligne. Remplace le libellé du
+        <code>type</code>.</td>
+    </tr>
+  </table>
+</qc-table>
+
+<qc-table>
+  <table class="qc-striped component-attributes-description">
+    <caption>Types de qc-contact-item</caption>
+    <thead>
+    <tr>
+      <th>Type</th>
+      <th>Icône</th>
+      <th>Libellé en français</th>
+      <th>Libellé en anglais</th>
+    </tr>
+    </thead>
+    <tr>
+      <td>date</td>
+      <td><code>calendar_today</code></td>
+      <td>Jours d’ouverture</td>
+      <td>Opening days</td>
+    </tr>
+    <tr>
+      <td>hours</td>
+      <td><code>schedule</code></td>
+      <td>Heures d’ouverture</td>
+      <td>Opening hours</td>
+    </tr>
+    <tr>
+      <td>phone</td>
+      <td><code>call</code></td>
+      <td>Numéros de téléphone</td>
+      <td>Phone numbers</td>
+    </tr>
+    <tr>
+      <td>fax</td>
+      <td><code>fax</code></td>
+      <td>Télécopieur</td>
+      <td>Fax</td>
+    </tr>
+    <tr>
+      <td>address</td>
+      <td><code>place</code></td>
+      <td>Adresse</td>
+      <td>Address</td>
+    </tr>
+    <tr>
+      <td>email</td>
+      <td><code>mail</code></td>
+      <td>Courriels</td>
+      <td>Emails</td>
+    </tr>
+    <tr>
+      <td>website</td>
+      <td><code>laptop_chromebook</code></td>
+      <td>Sites Web</td>
+      <td>Websites</td>
+    </tr>
+    <tr>
+      <td>person</td>
+      <td><code>person</code></td>
+      <td>Personne responsable</td>
+      <td>Responsible person</td>
+    </tr>
+  </table>
+</qc-table>
+<p>La langue du libellé suit <code>&lt;html lang&gt;</code> (français ou anglais).</p>
+
+<h4>Zones d’ajout de contenu HTML</h4>
+<p>Ces composants n’ont pas de slot nommé : le contenu s’ajoute directement dans la balise.</p>
+<ul>
+  <li><code>qc-contact</code> : des <code>qc-contact-item</code>, un par type d’information. Zone vide :
+    seul le titre est affiché.</li>
+  <li><code>qc-contact-item</code> : du texte, des liens (<code>tel:</code> pour un numéro de téléphone,
+    <code>mailto:</code> pour un courriel, dans <code>qc-external-link</code> pour un autre site),
+    une liste <code>&lt;ul&gt;</code> (un <code>&lt;li&gt;</code> par valeur) quand il y a plusieurs
+    valeurs, affichée par défaut sans puces, sans retrait et sans marge, comme
+    <a href="#liste"><code>qc-list-unstyled</code></a>, <code>&lt;br&gt;</code> entre les lignes d’une même valeur
+    (adresse), un <code>&lt;p&gt;</code> par groupe (séparés d’une ligne vide),
+    <code>&lt;strong&gt;</code> pour une précision (semibold).
+    Un libellé de valeur (« Sans frais : ») reste hors du lien. Zone vide : rien n’est affiché,
+    pas même l’icône. Un numéro de télécopieur reste en texte, sans lien.</li>
+  <li>Attributs, éléments et contenu peuvent changer après le montage.</li>
+</ul>
+
+<h4>Classes CSS</h4>
+<p>Aucune.</p>
+
+<h4>Accessibilité</h4>
+<ul>
+  <li><code>qc-contact</code> a le rôle <code>list</code> et chaque <code>qc-contact-item</code> le rôle
+    <code>listitem</code>, comme les <code>ul</code> et <code>li</code> du gabarit PGU.</li>
+  <li>L’icône est une image (<code>img</code>) dont le nom est le libellé du <code>type</code> ou
+    le <code>label</code>, annoncé avant le texte de la ligne. Sans libellé, elle est masquée aux
+    lecteurs d’écran.</li>
+</ul>
+<p>Arbre d’accessibilité de l’exemple « Bloc de coordonnées » (page en français) :</p>
+<pre><code>heading "Joindre le ministère de l’Exemple" (niveau 2)
+list
+  listitem
+    img "Personne responsable"
+    text "Geneviève Tremblay-Bouchard"
+    text "Responsable des renseignements"
+  listitem
+    img "Jours d’ouverture"
+    text "Du lundi au vendredi"
+  listitem
+    img "Heures d’ouverture"
+    text "De 8 h 30 à 16 h 30"
+  listitem
+    img "Numéros de téléphone"
+    link "418 555-0100" (tel:+1-418-555-0100)
+  listitem
+    img "Télécopieur"
+    text "418 555-0101"
+  listitem
+    img "Adresse"
+    text "900, boulevard René-Lévesque Est, 2e étage"
+    text "Québec (Québec)  G1R 2B5"
+  listitem
+    img "Courriels"
+    link "renseignements.generaux@exemple.gouv.qc.ca"
+  listitem
+    img "Sites Web"
+    link "Site Web du ministère de l’Exemple"</code></pre>
+
+<h4>Cas non pris en charge</h4>
+<ul>
+  <li>Autre contenu qu’un <code>qc-contact-item</code> dans <code>qc-contact</code>.</li>
+  <li><code>qc-contact-item</code> hors de <code>qc-contact</code>.</li>
+  <li>Liste à puces ou numérotée dans un <code>qc-contact-item</code> : la liste s’affiche toujours sans style.</li>
+  <li>Taille de texte, couleur d’icône ou disposition en colonnes autres que celles montrées.</li>
+  <li><code>qc-contact</code> imbriqué dans un autre <code>qc-contact</code>.</li>
+</ul>
+
     <hr/>
     <h2 id="tooltip">Infobulle (qc-tooltip)</h2>
 <p>Les infobulles se ferment automatiquement à la perte de focus. Vous pouvez désactiver ce comportement en cochant la case ci-dessous :</p>
