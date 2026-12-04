@@ -20,4 +20,6 @@ export * from './components/Table/TableWC.svelte'
 export * from './components/Tag/TagWC.svelte'
 export * from './components/Contact/ContactWC.svelte'
 export * from './components/Contact/ContactItemWC.svelte'
-
+export * from './components/Note/NoteRefWC.svelte'
+export * from './components/Note/NoteListWC.svelte'
+export * from './components/Sheet/SheetWC.svelte'
