@@ -1,5 +1,8 @@
 @use "../../scss/qc-sdg-lib" as *;
 
+// Espace en haut du conteneur de défilement pour le contour de focus d'un lien
+// dans le caption (aucun token ne vaut 4 px).
+$table-focus-room: rem(4);
 
 // Filet gris clair en bas d'une cellule (séparation entre les lignes).
 @mixin bottom-border {
@@ -358,4 +361,17 @@ qc-table {
 .qc-table-container {
   width: 100%;
   overflow-x: auto;
+}
+
+// Caption avec un élément focalisable (lien) : le défilement coupe le haut de son contour de focus.
+// On ajoute un espace en haut, seulement pour ces tableaux, pour ne rien changer aux autres.
+// La marge compense le padding pour garder 72 px au-dessus du titre (sauf marge voisine plus grande, qui fusionne).
+qc-table:has(caption :is(a, qc-note-ref)) {
+  padding-top: $table-focus-room;
+  margin-top: calc(#{token-value(spacer, 9)} - #{$table-focus-room});
+}
+
+.qc-table-container:has(caption :is(a, qc-note-ref)) {
+  padding-top: $table-focus-room;
+  margin-top: -$table-focus-room;
 }
