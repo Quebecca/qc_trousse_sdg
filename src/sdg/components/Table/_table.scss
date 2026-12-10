@@ -366,12 +366,17 @@ qc-table {
 // Caption avec un élément focalisable (lien) : le défilement coupe le haut de son contour de focus.
 // On ajoute un espace en haut, seulement pour ces tableaux, pour ne rien changer aux autres.
 // La marge compense le padding pour garder 72 px au-dessus du titre (sauf marge voisine plus grande, qui fusionne).
+// Même chose à gauche et à droite : padding à l'intérieur, marge négative pour garder le tableau aligné.
 qc-table:has(caption :is(a, qc-note-ref)) {
-  padding-top: $table-focus-room;
+  padding: $table-focus-room $table-focus-room 0;
   margin-top: calc(#{token-value(spacer, 9)} - #{$table-focus-room});
+  margin-inline: -$table-focus-room;
+  width: calc(100% + 2 * #{$table-focus-room});
 }
 
 .qc-table-container:has(caption :is(a, qc-note-ref)) {
-  padding-top: $table-focus-room;
+  padding: $table-focus-room $table-focus-room 0;
   margin-top: -$table-focus-room;
+  margin-inline: -$table-focus-room;
+  width: calc(100% + 2 * #{$table-focus-room});
 }
