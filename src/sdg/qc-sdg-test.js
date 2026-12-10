@@ -17,5 +17,6 @@ export * from "./components/ToTop/Test/ToTopSvelteTest.svelte";
 export * from "./components/Table/Test/TableSvelteTest.svelte";
 export * from "./components/Tag/Test/TagSvelteTest.svelte";
 export * from "./components/Tag/Test/TagDynamiqueSvelteTest.svelte";
+export * from "./components/Tag/Test/TagGroupSvelteTest.svelte";
 export * from "./components/Contact/Test/ContactSvelteTest.svelte";
 export * from "./components/Contact/Test/ContactDynamiqueSvelteTest.svelte";

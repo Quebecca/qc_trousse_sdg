@@ -4,7 +4,7 @@
      Miroir de TagDynamiqueSvelteTest.svelte : mêmes conteneurs (id), mêmes boutons,
      même effet. Les tests passent par ces boutons, jamais par un script qui crée des
      qc-tag, pour que la suite Svelte teste bien le composant Svelte.
-     Lisibilité : une section par sujet, ses étiquettes dans un qc-tag-group, ses
+     Lisibilité : une section par sujet, ses étiquettes dans un qc-tag-group (no-auto-remove : l’application garde l’état), ses
      boutons de commande juste dessous dans un qc-button-group. -->
 <style>
   .tag-cas {
@@ -18,21 +18,21 @@
 
 <h2 class="qc-heading-xs tag-cas">Liste de filtres</h2>
 <p>L’application garde la liste et retire l’étiquette cliquée.</p>
-<div id="cas-liste" class="qc-tag-group"></div>
+<qc-tag-group id="cas-liste" no-auto-remove></qc-tag-group>
 <div class="qc-button-group qc-compact">
   <button type="button" id="ajouter" class="qc-button qc-secondary qc-compact">Ajouter Lévis</button>
 </div>
 
 <h2 class="qc-heading-xs tag-cas">Gestionnaire de clic transmis</h2>
-<div class="qc-tag-group">
+<qc-tag-group no-auto-remove>
   <div id="dyn-onclick">
     <qc-tag removable value="sherbrooke" onclick="window.journalTag.push('onclick')">Sherbrooke</qc-tag>
   </div>
-</div>
+</qc-tag-group>
 
 <h2 class="qc-heading-xs tag-cas">aria-label après le montage</h2>
 <p>Montréal : aria-label au montage. Laval : aucun au montage. Rimouski : aria-label vide. Gaspé : aria-label au montage, retiré par le bouton.</p>
-<div class="qc-tag-group">
+<qc-tag-group no-auto-remove>
   <div id="dyn-aria">
     <qc-tag removable aria-label="Retirer la région : Montréal">Montréal</qc-tag>
   </div>
@@ -45,7 +45,7 @@
   <div id="dyn-aria-retrait">
     <qc-tag removable aria-label="Retirer la ville : Gaspé">Gaspé</qc-tag>
   </div>
-</div>
+</qc-tag-group>
 <div class="qc-button-group qc-compact">
   <button type="button" id="modifier-aria" class="qc-button qc-secondary qc-compact">Modifier les aria-label</button>
   <button type="button" id="retirer-aria" class="qc-button qc-secondary qc-compact">Retirer l’aria-label</button>
@@ -53,7 +53,7 @@
 
 <h2 class="qc-heading-xs tag-cas">Libellé</h2>
 <p>Québec : libellé modifié par le bouton. Sept-Îles : balise HTML dans le libellé. Dernière étiquette : caractères spéciaux.</p>
-<div class="qc-tag-group">
+<qc-tag-group no-auto-remove>
   <div id="dyn-libelle">
     <qc-tag removable>Québec</qc-tag>
   </div>
@@ -63,56 +63,56 @@
   <div id="dyn-caracteres">
     <qc-tag removable>Rivière-du-Loup &amp; « Bas » &lt;Saint-Laurent&gt;</qc-tag>
   </div>
-</div>
+</qc-tag-group>
 <div class="qc-button-group qc-compact">
   <button type="button" id="modifier-libelle" class="qc-button qc-secondary qc-compact">Modifier le libellé</button>
 </div>
 
 <h2 class="qc-heading-xs tag-cas">value</h2>
 <p>Baie-Comeau : value modifiée par le bouton. Alma : value vide, le libellé sert de valeur.</p>
-<div class="qc-tag-group">
+<qc-tag-group no-auto-remove>
   <div id="dyn-value-modifiee">
     <qc-tag removable value="baie-comeau-avant">Baie-Comeau</qc-tag>
   </div>
   <div id="dyn-value-vide">
     <qc-tag removable value="">Alma</qc-tag>
   </div>
-</div>
+</qc-tag-group>
 <div class="qc-button-group qc-compact">
   <button type="button" id="modifier-value" class="qc-button qc-secondary qc-compact">Modifier la value</button>
 </div>
 
 <h2 class="qc-heading-xs tag-cas">removable</h2>
 <p>Gatineau : ni removable ni lien (cas que le contrat ne définit pas : le texte s’affiche sans habillage). Le bouton pose removable après le montage et ne doit rien changer. Lévis : removable="false" active quand même la suppression.</p>
-<div class="qc-tag-group">
+<qc-tag-group no-auto-remove>
   <div id="dyn-removable">
     <qc-tag>Gatineau</qc-tag>
   </div>
   <div id="dyn-removable-false">
     <qc-tag removable="false">Lévis</qc-tag>
   </div>
-</div>
+</qc-tag-group>
 <div class="qc-button-group qc-compact">
   <button type="button" id="poser-removable" class="qc-button qc-secondary qc-compact">Poser removable</button>
 </div>
 
 <h2 class="qc-heading-xs tag-cas">Contenu vide</h2>
 <p>Une étiquette sans texte ne s’affiche pas : quatre cas vides, plus Matane, vidée par le bouton.</p>
-<div class="qc-tag-group">
+<qc-tag-group no-auto-remove>
   <div id="dyn-vide-navigation"><qc-tag></qc-tag></div>
   <div id="dyn-vide-suppression"><qc-tag removable></qc-tag></div>
   <div id="dyn-espaces-navigation"><qc-tag> </qc-tag></div>
   <div id="dyn-espaces-suppression"><qc-tag removable>
 </qc-tag></div>
   <div id="dyn-devient-vide"><qc-tag removable>Matane</qc-tag></div>
-</div>
+</qc-tag-group>
 <div class="qc-button-group qc-compact">
   <button type="button" id="vider-libelle" class="qc-button qc-secondary qc-compact">Vider le libellé</button>
 </div>
 
 <h2 class="qc-heading-xs tag-cas">Cas non pris en charge</h2>
 <p>Lien et suppression ensemble, disabled, aria-pressed, lien visité et jamais visité : les tests documentent le comportement réel.</p>
-<div class="qc-tag-group">
+<qc-tag-group no-auto-remove>
   <div id="nc-lien-supprimable">
     <qc-tag removable><a href="#lien-supprimable">Lien et suppression</a></qc-tag>
   </div>
@@ -128,13 +128,13 @@
   <div id="nc-jamais-visite">
     <qc-tag><a href="#lien-jamais-visite">Sujet</a></qc-tag>
   </div>
-</div>
+</qc-tag-group>
 
 <h2 class="qc-heading-xs tag-cas">Langue de la page</h2>
-<p>Le premier bouton passe la page en anglais et ajoute une étiquette à la première zone ; le second retire la langue de la page et ajoute une étiquette à la seconde. Les deux zones sont dans un même groupe : tout ajout ou retrait se fait dans un qc-tag-group.</p>
-<div class="qc-tag-group">
-  <div id="cas-langue" class="qc-tag-group"></div>
-  <div id="cas-langue-absente" class="qc-tag-group"></div>
+<p>Le premier bouton passe la page en anglais et ajoute une étiquette à la première zone ; le second retire la langue de la page et ajoute une étiquette à la seconde. Les deux zones sont dans un même groupe : tout ajout ou retrait se fait dans un qc-tag-group (no-auto-remove : l’application garde l’état).</p>
+<div>
+  <qc-tag-group id="cas-langue" no-auto-remove></qc-tag-group>
+  <qc-tag-group id="cas-langue-absente" no-auto-remove></qc-tag-group>
 </div>
 <div class="qc-button-group qc-compact">
   <button type="button" id="ajouter-en" class="qc-button qc-secondary qc-compact">Passer la page en anglais et ajouter une étiquette</button>

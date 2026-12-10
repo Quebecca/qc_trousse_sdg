@@ -38,12 +38,29 @@ $tag-padding-x: token-value(spacer, xs);
 }
 
 qc-tag,
-.qc-tag {
+.qc-tag,
+.qc-tag-item {
   display: inline-block;
   vertical-align: middle;
 }
 
-// Groupe d'étiquettes : côte à côte, retour à la ligne au besoin, même espace
+// Groupe d'étiquettes (qc-tag-group) : l'hôte enveloppe une liste interne qui porte la
+// disposition (voir .qc-tag-group ci-dessous).
+qc-tag-group {
+  display: block;
+}
+
+// Avant l'upgrade, l'hôte dispose déjà les étiquettes comme la liste interne : aucun
+// décalage à l'upgrade.
+qc-tag-group:not(:defined) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: token-value(spacer, xs);
+}
+
+// Disposition du groupe, dans le shadow DOM de qc-tag-group et dans le DOM de l'application
+// (TagGroup.svelte). Côte à côte, retour à la ligne au besoin, même espace
 // dans les deux axes (modèle .qc-button-group). Centrées comme une étiquette
 // seule (vertical-align: middle).
 .qc-tag-group {
@@ -124,6 +141,9 @@ qc-tag a,
   border: 1px solid transparent; // visible en contraste élevé (forced-colors)
   cursor: pointer;
   appearance: none;
+  // Fondu à l'entrée et à la sortie du survol. Le web component neutralise la transition
+  // tant que sa feuille n'est pas appliquée (voir TagWC.svelte) : une étiquette qui
+  // apparaît a sa bordure finale tout de suite, sans fondu depuis la bordure par défaut.
   transition: border-color 0.25s linear;
 
   &:hover {

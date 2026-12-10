@@ -15,11 +15,13 @@
 </qc-doc-exemple>
 
 <h4>Étiquette avec suppression</h4>
-<qc-doc-exemple caption="Exemple d’étiquette avec suppression : toute l’étiquette est un bouton.">
+<qc-doc-exemple caption="Exemple d’étiquette avec suppression&nbsp;: toute l’étiquette est un bouton.">
   <qc-tag removable value="etiquette">Étiquette</qc-tag>
 </qc-doc-exemple>
 
-<h4>Groupe d’étiquettes</h4>
+<h4>Groupe d’étiquettes (qc-tag-group)</h4>
+<p>Le composant <code>qc-tag-group</code> présente plusieurs étiquettes sous forme de liste, avec
+  8&nbsp;px entre elles à l’horizontale et à la verticale.</p>
 <p>
   <a href="#"
      id="qc-tag-restaurer"
@@ -28,9 +30,8 @@
     Restaurer les étiquettes
   </a>
 </p>
-
-<qc-doc-exemple caption="Exemple de groupe d’étiquettes : 8&nbsp;px entre les étiquettes, à l’horizontale et à la verticale.">
-  <div class="qc-tag-group" id="qc-tag-groupe-exemple">
+<qc-doc-exemple caption="Exemple de groupe d’étiquettes&nbsp;: l’étiquette cliquée est retirée, le focus passe à l’étiquette suivante et le retrait est annoncé (voir « Retrait automatique »).">
+  <qc-tag-group id="qc-tag-groupe-exemple" aria-label="Régions sélectionnées">
     <qc-tag removable value="06">Montréal</qc-tag>
     <qc-tag removable value="03">Capitale-Nationale</qc-tag>
     <qc-tag removable value="13">Laval</qc-tag>
@@ -41,39 +42,38 @@
     <qc-tag removable value="07">Outaouais</qc-tag>
     <qc-tag removable value="12">Chaudière-Appalaches</qc-tag>
     <qc-tag removable value="17">Centre-du-Québec</qc-tag>
-  </div>
+  </qc-tag-group>
+</qc-doc-exemple>
+<script>
+  // Exemple : le lien « Restaurer les étiquettes » remet le groupe dans son état initial.
+  (() => {
+    const group = document.getElementById('qc-tag-groupe-exemple');
+    const link = document.getElementById('qc-tag-restaurer');
+    const tags = [...group.children];
+    group.addEventListener('qc-remove', () => { link.hidden = false; });
+    link.addEventListener('click', event => {
+      event.preventDefault();
+      group.replaceChildren(...tags);
+      link.hidden = true;
+    });
+  })();
+</script>
+
+<h4>Groupe d’étiquettes géré par l’application</h4>
+<qc-doc-exemple caption="Exemple de groupe avec no-auto-remove&nbsp;: le groupe ne retire rien, ne déplace pas le focus et n’annonce rien, c’est l’application qui s’en charge. Ici, aucune application ne le fait, l’étiquette reste.">
+  <qc-tag-group no-auto-remove>
+    <qc-tag removable value="06">Montréal</qc-tag>
+    <qc-tag removable value="03">Capitale-Nationale</qc-tag>
+    <qc-tag removable value="13">Laval</qc-tag>
+  </qc-tag-group>
 </qc-doc-exemple>
 
-<p>L’étiquette ne se retire pas d’elle-même. Dans cet exemple, le script ci-dessous écoute
-  <code>qc-remove</code> sur le groupe et retire l’étiquette cliquée ; le lien « Restaurer les
-  étiquettes » remet le groupe dans son état initial.</p>
-<script id="qc-tag-retrait-exemple">
-  const groupeEtiquettes = document.getElementById('qc-tag-groupe-exemple');
-  const lienRestaurer = document.getElementById('qc-tag-restaurer');
-  const etiquettesInitiales = [...groupeEtiquettes.children];
-
-  // Clic sur une étiquette avec suppression : l’intégrateur retire l’étiquette.
-  groupeEtiquettes.addEventListener('qc-remove', (event) => {
-    event.target.remove();
-    lienRestaurer.hidden = false;
-  });
-
-  // Remet toutes les étiquettes du groupe.
-  lienRestaurer.addEventListener('click', (event) => {
-    event.preventDefault();
-    groupeEtiquettes.replaceChildren(...etiquettesInitiales);
-    lienRestaurer.hidden = true;
-  });
-</script>
-<qc-code target-id="qc-tag-retrait-exemple"
-         language="javascript"></qc-code>
-
 <h4>Libellé long</h4>
-<qc-doc-exemple caption="Exemple de libellé long : deux lignes au plus, puis il est coupé.">
-  <div class="qc-tag-group">
-    <qc-tag><a href="/sujet">Étiquette avec un très long libellé qui dépasse deux lignes : la fin est coupée et remplacée par des points de suspension</a></qc-tag>
-    <qc-tag removable>Étiquette avec un très long libellé qui dépasse deux lignes : la fin est coupée et remplacée par des points de suspension</qc-tag>
-  </div>
+<qc-doc-exemple caption="Exemple de libellé long&nbsp;: deux lignes au plus, puis il est coupé.">
+  <qc-tag-group>
+    <qc-tag><a href="/sujet">Étiquette avec un très long libellé qui dépasse deux lignes&nbsp;: la fin est coupée et remplacée par des points de suspension</a></qc-tag>
+    <qc-tag removable>Étiquette avec un très long libellé qui dépasse deux lignes&nbsp;: la fin est coupée et remplacée par des points de suspension</qc-tag>
+  </qc-tag-group>
 </qc-doc-exemple>
 
 <h3>Documentation technique</h3>
@@ -93,17 +93,16 @@
       <td>removable</td>
       <td>na</td>
       <td></td>
-      <td>Étiquette avec suppression. Fait deux choses : ajoute un X à l’étiquette et émet
-        l’événement <code>qc-remove</code> au clic. C’est tout : l’étiquette n’est pas retirée au
-        clic, c’est à l’intégrateur de l’implémenter (voir l’exemple « Groupe d’étiquettes »). Lu au
-        montage seulement. Seule la présence compte : <code>removable="false"</code> l’active
-        aussi.</td>
+      <td>Étiquette avec suppression&nbsp;: ajoute un X à l’étiquette et émet l’événement
+        <code>qc-remove</code> au clic. Seule, l’étiquette n’est pas retirée ; dans un
+        <code>qc-tag-group</code>, voir « Retrait automatique ». Lu au montage seulement. Seule la
+        présence compte&nbsp;: <code>removable="false"</code> l’active aussi.</td>
     </tr>
     <tr>
       <td>aria-label</td>
       <td>Texte</td>
       <td>« Retirer le filtre : &lt;libellé&gt; » (français) ; « Remove filter: &lt;label&gt; » (anglais)</td>
-      <td>Étiquette avec suppression : nom accessible du bouton. Remplace la valeur par défaut,
+      <td>Étiquette avec suppression&nbsp;: nom accessible du bouton. Remplace la valeur par défaut,
         en français si l’attribut <code>lang</code> de <code>&lt;html&gt;</code> vaut <code>fr</code> ou
         est absent, en anglais pour toute autre valeur. Peut changer après le montage.</td>
     </tr>
@@ -111,7 +110,7 @@
       <td>value</td>
       <td>Texte</td>
       <td>Le libellé</td>
-      <td>Étiquette avec suppression : valeur stable du filtre (ex. <code>06</code> pour une
+      <td>Étiquette avec suppression&nbsp;: valeur stable du filtre (ex. <code>06</code> pour une
         région), transmise dans <code>qc-remove</code>.</td>
     </tr>
   </table>
@@ -130,37 +129,76 @@
     <tr>
       <td>qc-remove</td>
       <td>Émis au clic sur une étiquette avec suppression (<code>detail : { value, label }</code>,
-        <code>bubbles</code>, <code>composed</code>). L’étiquette ne se retire pas d’elle-même :
-        c’est à l’intégrateur de l’implémenter (voir l’exemple « Groupe d’étiquettes »).</td>
+        <code>bubbles</code>, <code>composed</code>, <code>cancelable</code>). Dans un
+        <code>qc-tag-group</code>, <code>preventDefault()</code> empêche le retrait&nbsp;: voir
+        « Retrait automatique ».</td>
     </tr>
   </table>
 </qc-table>
 
 <h4>Zone d’ajout de contenu HTML</h4>
-<p>Ce composant n’a pas de slot nommé : le contenu s’ajoute directement dans la balise.</p>
+<p>Ce composant n’a pas de slot nommé&nbsp;: le contenu s’ajoute directement dans la balise.</p>
 
-<h4>Classes CSS</h4>
+<h4>Attributs de qc-tag-group</h4>
 <qc-table>
   <table class="qc-striped component-attributes-description">
-    <caption>Classes</caption>
+    <caption>Attributs de qc-tag-group</caption>
     <thead>
     <tr>
-      <th>Classe</th>
+      <th>Nom</th>
+      <th>Valeur attendue</th>
+      <th>Valeur par défaut</th>
       <th>Description</th>
     </tr>
     </thead>
     <tr>
-      <td><code>qc-tag-group</code></td>
-      <td>À poser sur l’élément qui contient plusieurs étiquettes (ex. un <code>&lt;div&gt;</code>) : les étiquettes
-        se placent côte à côte, passent à la ligne au besoin, avec 8&nbsp;px entre elles à l’horizontale
-        et à la verticale.</td>
+      <td>aria-label</td>
+      <td>Texte</td>
+      <td></td>
+      <td>Nom de la liste, lu par les lecteurs d’écran. Utile quand la page compte plusieurs groupes.</td>
+    </tr>
+    <tr>
+      <td>no-auto-remove</td>
+      <td>na</td>
+      <td></td>
+      <td>Désactive le retrait, le déplacement du focus et l’annonce pour tout le groupe&nbsp;:
+        l’application s’en charge. Voir « Retrait automatique ». Seule la présence compte&nbsp;:
+        <code>no-auto-remove="false"</code> l’active aussi. Peut changer après le montage.</td>
+    </tr>
+    <tr>
+      <td>remove-status-message</td>
+      <td>Texte, avec les marqueurs <code>{label}</code> et <code>{value}</code></td>
+      <td>« Filtre {label} retiré » (français) ; « Filter {label} removed » (anglais)</td>
+      <td>Message annoncé après le retrait d’une étiquette. Peut changer après le montage. Voir
+        « Retrait automatique ».</td>
     </tr>
   </table>
 </qc-table>
 
+<h4>Retrait automatique</h4>
+<p>Dans un <code>qc-tag-group</code>, l’étiquette avec suppression qu’on clique est retirée après
+  l’événement <code>qc-remove</code>. Le groupe met ensuite le focus sur l’étiquette suivante, sinon sur
+  la précédente, sinon sur le groupe lui-même, qui reçoit le focus sans devenir un arrêt de la touche
+  Tab.</p>
+<p>Le groupe annonce aussi le retrait aux lecteurs d’écran&nbsp;: « Filtre &lt;libellé&gt; retiré »
+  si l’attribut <code>lang</code> de <code>&lt;html&gt;</code> vaut <code>fr</code> ou est absent,
+  « Filter &lt;label&gt; removed » pour toute autre valeur. L’attribut
+  <code>remove-status-message</code> remplace ce message&nbsp;: <code>{label}</code> y est remplacé par
+  le libellé de l’étiquette et <code>{value}</code> par sa valeur. Vide, le message par défaut reste.</p>
+<p>Pour garder l’étiquette, appeler <code>preventDefault()</code> sur <code>qc-remove</code>&nbsp;:
+  le groupe ne retire rien, ne déplace pas le focus et n’annonce rien.</p>
+<p>Sans l’attribut <code>no-auto-remove</code>, le groupe retire l’étiquette de l’écran, mais
+  l’application la garde dans sa liste. Pour éviter cela, une application qui garde la liste des
+  filtres (Angular, React, Vue, script maison, etc.) ajoute cet attribut&nbsp;: c’est alors à elle de
+  retirer l’étiquette, puis de gérer le focus et l’annonce.</p>
+
 <h4>Accessibilité</h4>
 <ul>
-  <li>Étiquette avec suppression : un seul bouton natif (<code>type="button"</code>, ne soumet
+  <li>Groupe d’étiquettes&nbsp;: <code>qc-tag-group</code> a le rôle <code>list</code>, nommé par
+    <code>aria-label</code>. Chaque <code>qc-tag</code> placé dedans reçoit le rôle <code>listitem</code>.</li>
+  <li>Après un retrait, le focus passe à l’étiquette suivante, sinon à la précédente, sinon au groupe,
+    pour que l’utilisateur au clavier ne perde pas sa position.</li>
+  <li>Étiquette avec suppression&nbsp;: un seul bouton natif (<code>type="button"</code>, ne soumet
     jamais un formulaire), Entrée ou Espace ; nom lu « Retirer le
     filtre : &lt;libellé&gt; » (« Remove filter: &lt;label&gt; » en anglais), personnalisable
     avec l’attribut <code>aria-label</code>.</li>
@@ -168,7 +206,7 @@
 
 <h4>Cas non pris en charge</h4>
 <ul>
-  <li>Focus et annonce après une suppression dans un groupe : à la charge de l’application (par exemple le modèle Recherche).</li>
+  <li>Avec <code>no-auto-remove</code>&nbsp;: retrait, focus et annonce après une suppression, à la charge de l’application.</li>
   <li>Étiquette à la fois lien et supprimable.</li>
   <li>États désactivé, actif ou sélectionné ; couleur de lien visité.</li>
 </ul>

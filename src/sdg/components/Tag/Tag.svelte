@@ -1,8 +1,12 @@
 <script>
-    import { untrack } from "svelte";
+    import { getContext, untrack } from "svelte";
     import { Utils } from "../utils";
 
     const lang = Utils.getPageLanguage();
+
+    // Dans un groupe (Svelte), l'étiquette est enveloppée dans un élément de liste.
+    // Le web component qc-tag, lui, reçoit son rôle de l'élément qc-tag-group.
+    const inGroup = getContext("qc-tag-group") === true;
 
     let {
         removable = false,
@@ -60,27 +64,38 @@
         };
     });
 
+    // qc-remove est annulable : dans un qc-tag-group, preventDefault() empêche le retrait.
     function onRemoveClick(event) {
         rest.onclick?.(event);
         const label = readLabel();
         event.currentTarget.dispatchEvent(new CustomEvent("qc-remove", {
             bubbles: true,
             composed: true,
+            cancelable: true,
             // value absente ou vide : le libellé sert de valeur.
             detail: { value: value || label, label }
         }));
     }
 </script>
 
+{#snippet tag()}
 {#if isRemovable}
     <button
         {...rest}
         type="button"
-        class="qc-tag qc-tag-removable"
+        class={["qc-tag", "qc-tag-removable", rest.class]}
         aria-label={ariaLabel || undefined}
         style:display={isEmpty ? "none" : null}
         onclick={onRemoveClick}
     >{#if !ariaLabel}<span class="qc-sr-only">{removePrefix}</span>{/if}<span class="qc-tag-label" bind:this={labelElement}>{@render children?.()}</span></button>
 {:else}
-    <span {...rest} class="qc-tag">{@render children?.()}</span>
+    <span {...rest} class={["qc-tag", rest.class]}>{@render children?.()}</span>
+{/if}
+{/snippet}
+
+{#if inGroup}
+    <!-- Le groupe repère l'étiquette par sa valeur (data-qc-tag-value). -->
+    <span class="qc-tag-item" role="listitem" data-qc-tag-value={value || undefined}>{@render tag()}</span>
+{:else}
+    {@render tag()}
 {/if}

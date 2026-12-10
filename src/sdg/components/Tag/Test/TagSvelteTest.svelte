@@ -1,5 +1,6 @@
 <script>
     import Tag from "../Tag.svelte";
+    import TagGroup from "../TagGroup.svelte";
     import {Utils} from "../../utils";
 </script>
 
@@ -24,7 +25,7 @@
 </div>
 
 <h2 class="qc-heading-xs tag-cas">Groupe d’étiquettes</h2>
-<div id="cas-groupe" class="qc-tag-group">
+<TagGroup id="cas-groupe">
   <Tag removable value="06">Montréal</Tag>
   <Tag removable value="03">Capitale-Nationale</Tag>
   <Tag removable value="13">Laval</Tag>
@@ -35,13 +36,13 @@
   <Tag removable value="07">Outaouais</Tag>
   <Tag removable value="12">Chaudière-Appalaches</Tag>
   <Tag removable value="17">Centre-du-Québec</Tag>
-</div>
+</TagGroup>
 
 <h2 class="qc-heading-xs tag-cas">Libellé long</h2>
-<div id="cas-long" class="qc-tag-group">
+<TagGroup id="cas-long">
   <Tag><a href="/sujet">Étiquette avec un très long libellé qui dépasse deux lignes : la fin est coupée et remplacée par des points de suspension</a></Tag>
   <Tag removable>Étiquette avec un très long libellé qui dépasse deux lignes : la fin est coupée et remplacée par des points de suspension</Tag>
-</div>
+</TagGroup>
 
 <style>
     .tag-cas {

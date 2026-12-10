@@ -1,0 +1,210 @@
+<!-- Fixture baseline du groupe d’étiquettes (<qc-tag-group>) : le web component posé en
+     HTML statique. Miroir de TagGroupSvelteTest.svelte : mêmes id, mêmes boutons, mêmes
+     libellés. Les tests (tag-group-baseline.spec.ts) passent par ces id et ces boutons,
+     jamais par un script qui crée des groupes, pour que la suite Svelte teste bien le
+     composant Svelte. Une section par sujet ; l’id du groupe sert de point d’entrée au test.
+     Les applications (sections « Application ») gardent leur liste et utilisent
+     no-auto-remove ; la page Svelte utilise à la place une liste liée (bind:items) quand
+     c’est le modèle recommandé. -->
+<style>
+  .tag-cas {
+    margin-top: var(--qc-spacer-md);
+    margin-bottom: var(--qc-spacer-sm);
+  }
+  .qc-button-group {
+    margin-top: var(--qc-spacer-sm);
+  }
+</style>
+
+<h2 class="qc-heading-xs tag-cas">Groupe avec suppression et message d’annonce</h2>
+<qc-tag-group id="g-base" remove-status-message="Filtre {label} retiré">
+  <qc-tag removable value="06">Montréal</qc-tag>
+  <qc-tag removable value="03">Capitale-Nationale</qc-tag>
+  <qc-tag removable value="13">Laval</qc-tag>
+</qc-tag-group>
+
+<h2 class="qc-heading-xs tag-cas">Groupe d’étiquettes de navigation et de suppression</h2>
+<qc-tag-group id="g-mixed">
+  <qc-tag><a href="/sujet">Sujet</a></qc-tag>
+  <qc-tag><qc-external-link><a href="https://www.exemple.gouv.qc.ca">Autre site</a></qc-external-link></qc-tag>
+  <qc-tag removable value="06">Montréal</qc-tag>
+</qc-tag-group>
+
+<h2 class="qc-heading-xs tag-cas">Nom de la liste</h2>
+<qc-tag-group id="g-named" aria-label="Filtres actifs">
+  <qc-tag removable value="06">Montréal</qc-tag>
+</qc-tag-group>
+
+<h2 class="qc-heading-xs tag-cas">Enfant qui n’est pas une étiquette</h2>
+<qc-tag-group id="g-other">
+  <qc-tag removable value="06">Montréal</qc-tag>
+  <span id="other-child">Autre contenu</span>
+</qc-tag-group>
+
+<h2 class="qc-heading-xs tag-cas">Classes de l’intégrateur</h2>
+<qc-tag-group id="g-class" class="ma-classe-groupe">
+  <qc-tag class="ma-classe-lien"><a href="/sujet">Sujet</a></qc-tag>
+  <qc-tag removable value="06" class="ma-classe-bouton">Montréal</qc-tag>
+</qc-tag-group>
+
+<h2 class="qc-heading-xs tag-cas">Une seule étiquette</h2>
+<qc-tag-group id="g-single" remove-status-message="Filtre {label} retiré">
+  <qc-tag removable value="06">Montréal</qc-tag>
+</qc-tag-group>
+
+<h2 class="qc-heading-xs tag-cas">Message par défaut</h2>
+<p>Sans remove-status-message. Les boutons changent la langue de la page.</p>
+<qc-tag-group id="g-default">
+  <qc-tag removable value="06">Montréal</qc-tag>
+  <qc-tag removable value="03">Capitale-Nationale</qc-tag>
+</qc-tag-group>
+<div class="qc-button-group qc-compact">
+  <button type="button" id="lang-en" class="qc-button qc-secondary qc-compact">Passer la page en anglais</button>
+  <button type="button" id="lang-none" class="qc-button qc-secondary qc-compact">Retirer la langue de la page</button>
+</div>
+
+<h2 class="qc-heading-xs tag-cas">Message vide</h2>
+<qc-tag-group id="g-empty-message" remove-status-message="">
+  <qc-tag removable value="06">Montréal</qc-tag>
+</qc-tag-group>
+
+<h2 class="qc-heading-xs tag-cas">Message avec la valeur</h2>
+<qc-tag-group id="g-value" remove-status-message="Région {value} ({label}) retirée">
+  <qc-tag removable value="06">Montréal</qc-tag>
+  <qc-tag removable value="03">Capitale-Nationale</qc-tag>
+</qc-tag-group>
+
+<h2 class="qc-heading-xs tag-cas">Caractères spéciaux et balises</h2>
+<p>Libellé avec une balise et des caractères spéciaux ; message avec une balise, lue comme du texte.</p>
+<qc-tag-group id="g-special" remove-status-message="<em>Filtre</em> « {label} » retiré">
+  <qc-tag removable value="ile">L’Île-<strong>Perrot</strong> &amp; Vaudreuil</qc-tag>
+</qc-tag-group>
+
+<h2 class="qc-heading-xs tag-cas">Retrait annulé par l’application</h2>
+<p>Le test pose un écouteur qui appelle preventDefault() sur qc-remove.</p>
+<qc-tag-group id="g-cancelled" remove-status-message="Filtre {label} retiré">
+  <qc-tag removable value="06">Montréal</qc-tag>
+  <qc-tag removable value="03">Capitale-Nationale</qc-tag>
+  <qc-tag removable value="13">Laval</qc-tag>
+</qc-tag-group>
+
+<h2 class="qc-heading-xs tag-cas">no-auto-remove sans application</h2>
+<p>Personne ne retire l’étiquette : elle reste.</p>
+<qc-tag-group id="g-no-auto" no-auto-remove remove-status-message="Filtre {label} retiré">
+  <qc-tag removable value="06">Montréal</qc-tag>
+  <qc-tag removable value="03">Capitale-Nationale</qc-tag>
+  <qc-tag removable value="13">Laval</qc-tag>
+</qc-tag-group>
+
+<h2 class="qc-heading-xs tag-cas">no-auto-remove="false"</h2>
+<qc-tag-group id="g-no-auto-false" no-auto-remove="false">
+  <qc-tag removable value="06">Montréal</qc-tag>
+  <qc-tag removable value="03">Capitale-Nationale</qc-tag>
+</qc-tag-group>
+
+<h2 class="qc-heading-xs tag-cas">Attributs modifiés après le montage</h2>
+<p>Les boutons posent ou retirent no-auto-remove et changent le message.</p>
+<qc-tag-group id="g-toggle" remove-status-message="Filtre {label} retiré">
+  <qc-tag removable value="06">Montréal</qc-tag>
+  <qc-tag removable value="03">Capitale-Nationale</qc-tag>
+  <qc-tag removable value="13">Laval</qc-tag>
+</qc-tag-group>
+<div class="qc-button-group qc-compact">
+  <button type="button" id="set-no-auto" class="qc-button qc-secondary qc-compact">Poser no-auto-remove</button>
+  <button type="button" id="unset-no-auto" class="qc-button qc-secondary qc-compact">Retirer no-auto-remove</button>
+  <button type="button" id="change-message" class="qc-button qc-secondary qc-compact">Changer le message</button>
+</div>
+
+<h2 class="qc-heading-xs tag-cas">Groupe vide et ajout d’une étiquette</h2>
+<p>Le groupe commence vide. Le bouton y ajoute une étiquette avec suppression.</p>
+<qc-tag-group id="g-added" remove-status-message="Filtre {label} retiré"></qc-tag-group>
+<div class="qc-button-group qc-compact">
+  <button type="button" id="add-tag" class="qc-button qc-secondary qc-compact">Ajouter Lévis</button>
+</div>
+
+<h2 class="qc-heading-xs tag-cas">Disposition</h2>
+<qc-tag-group id="g-long">
+  <qc-tag removable value="06">Montréal</qc-tag>
+  <qc-tag removable value="03">Capitale-Nationale</qc-tag>
+  <qc-tag removable value="13">Laval</qc-tag>
+  <qc-tag removable value="16">Montérégie</qc-tag>
+  <qc-tag removable value="15">Laurentides</qc-tag>
+  <qc-tag removable value="14">Lanaudière</qc-tag>
+  <qc-tag removable value="05">Estrie</qc-tag>
+  <qc-tag removable value="07">Outaouais</qc-tag>
+  <qc-tag removable value="12">Chaudière-Appalaches</qc-tag>
+  <qc-tag removable value="17">Centre-du-Québec</qc-tag>
+</qc-tag-group>
+
+<h2 class="qc-heading-xs tag-cas">Application : liste dans l’état</h2>
+<p>Web component : no-auto-remove, l’application garde la liste et réaffiche les étiquettes à chaque qc-remove. Svelte : liste liée.</p>
+<qc-tag-group id="app-list" no-auto-remove remove-status-message="Filtre {label} retiré"></qc-tag-group>
+<p id="app-state"></p>
+
+<h2 class="qc-heading-xs tag-cas">Application : sans no-auto-remove</h2>
+<p>Contre-exemple : le groupe retire l’étiquette de l’écran, mais l’application la garde dans sa liste.</p>
+<qc-tag-group id="app-divergence">
+</qc-tag-group>
+<p id="app-divergence-state"></p>
+
+<script>
+  const FILTERS = [
+    {value: '06', label: 'Montréal'},
+    {value: '03', label: 'Capitale-Nationale'},
+    {value: '13', label: 'Laval'},
+  ];
+
+  function createTag(filter) {
+    const tag = document.createElement('qc-tag');
+    tag.setAttribute('removable', '');
+    tag.setAttribute('value', filter.value);
+    tag.textContent = filter.label;
+    return tag;
+  }
+
+  // Langue de la page.
+  document.getElementById('lang-en').addEventListener('click', () => {
+    document.documentElement.lang = 'en';
+  });
+  document.getElementById('lang-none').addEventListener('click', () => {
+    document.documentElement.removeAttribute('lang');
+  });
+
+  // Attributs modifiés après le montage.
+  const toggleGroup = document.getElementById('g-toggle');
+  document.getElementById('set-no-auto').addEventListener('click', () => {
+    toggleGroup.setAttribute('no-auto-remove', '');
+  });
+  document.getElementById('unset-no-auto').addEventListener('click', () => {
+    toggleGroup.removeAttribute('no-auto-remove');
+  });
+  document.getElementById('change-message').addEventListener('click', () => {
+    toggleGroup.setAttribute('remove-status-message', 'Région {label} retirée');
+  });
+
+  // Ajout d’une étiquette à un groupe vide.
+  document.getElementById('add-tag').addEventListener('click', () => {
+    document.getElementById('g-added').append(createTag({value: 'levis', label: 'Lévis'}));
+  });
+
+  // Application, nœuds recréés : l’état est la source de vérité, tout est réaffiché.
+  let filters = [...FILTERS];
+  const list = document.getElementById('app-list');
+  const state = document.getElementById('app-state');
+
+  function render() {
+    list.replaceChildren(...filters.map(createTag));
+    state.textContent = `${filters.length} filtres`;
+  }
+
+  list.addEventListener('qc-remove', event => {
+    filters = filters.filter(filter => filter.value !== event.detail.value);
+    render();
+  });
+  render();
+
+  // Contre-exemple : sans no-auto-remove, l’application ne réagit pas.
+  const divergenceList = document.getElementById('app-divergence');
+  divergenceList.replaceChildren(...FILTERS.map(createTag));
+  document.getElementById('app-divergence-state').textContent = `${FILTERS.length} filtres`;
+</script>

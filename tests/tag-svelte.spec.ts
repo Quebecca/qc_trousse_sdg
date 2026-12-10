@@ -199,7 +199,7 @@ test.describe('Étiquette', () => {
             tag: ['@svelte', '@tag']
         }, async ({page}) => {
             await page.setViewportSize(taille);
-            const boites = await page.locator('#cas-groupe > *').evaluateAll(elements =>
+            const boites = await page.locator('#cas-groupe > :is(qc-tag, .qc-tag-item)').evaluateAll(elements =>
                 elements.map(element => element.getBoundingClientRect().toJSON()));
             expect(boites).toHaveLength(10);
             const horizontaux: number[] = [];
@@ -575,23 +575,6 @@ test.describe('Étiquette dans une application', () => {
     // Cas non pris en charge (doc, « Cas non pris en charge ») : les tests documentent le
     // comportement réel, sans le promettre.
     test.describe('Cas non pris en charge : comportement réel', () => {
-        // Élément qui a le focus, à travers les shadow DOM.
-        const focusProfond = (page) => page.evaluate(() => {
-            let actif: any = document.activeElement;
-            while (actif?.shadowRoot?.activeElement) actif = actif.shadowRoot.activeElement;
-            return actif?.tagName;
-        });
-
-        test('suppression dans un groupe : le focus revient à la page', {
-            tag: ['@svelte', '@tag']
-        }, async ({page}) => {
-            // La suite (Tab) dépend du rendu de l'application : liste reconstruite ou non.
-            await page.locator('#cas-liste button').nth(1).focus();
-            await page.keyboard.press('Enter');
-            await expect(page.locator('#cas-liste button')).toHaveCount(2);
-            expect(await focusProfond(page)).toBe('BODY');
-        });
-
         test('étiquette à la fois lien et supprimable : un seul bouton, le clic suit le lien et émet qc-remove une fois', {
             tag: ['@svelte', '@tag']
         }, async ({page}) => {
