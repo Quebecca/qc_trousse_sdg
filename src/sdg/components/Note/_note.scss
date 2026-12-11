@@ -1,0 +1,268 @@
+@use "../../scss/qc-sdg-lib" as *;
+
+@mixin flex-center {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Trait pointillé du terme : tirets de 3px espacés de 3px, au bas de l'élément
+@mixin term-underline {
+  background: repeating-linear-gradient(
+                  to right,
+                  var(--qc-note-term-underline-color) 0,
+                  var(--qc-note-term-underline-color) rem(3),
+                  transparent rem(3),
+                  transparent rem(6)
+  ) left bottom / 100% 1px repeat-x;
+}
+
+qc-note-ref {
+  // inline-block : le navigateur retire les blancs de début et de fin de ligne
+  // dans l'élément. Sans ça, l'indentation du HTML source (entre la balise et
+  // le <a> rendu) ajoute un espace avant le badge.
+  display: inline-block;
+
+  &:has(> a.qc-note-has-term) {
+    display: inline;
+  }
+
+  // L'appel de note : lien d'ancrage <a> en mode « inline », <button> en mode
+  // « feuille » (mobile / display="sheet").
+  .qc-note-call {
+    @include flex-center;
+    text-decoration: none;
+    // Calage sur la ligne de texte, quelle que soit la taille de police : sans
+    // ça, sur un titre au line-height élevé, le badge décroche de la ligne.
+    vertical-align: bottom;
+    // Décalage lors du scroll vers l'appel de note (barre sticky éventuelle)
+    scroll-margin-top: token-value(spacer, xl);
+
+    // Mode feuille : le bouton prend l'apparence de l'appel en lien, et le
+    // même contour de focus que les liens de la trousse.
+    &:is(button) {
+      padding: 0;
+      border: 0;
+      background: none;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+
+      &:focus,
+      &:focus-visible {
+        @include focus-link;
+      }
+    }
+
+    &:not(.qc-note-has-term):is(:focus, :focus-visible) {
+      outline-offset: 0;
+    }
+
+    // Variante « terme à définir » : trait pointillé sous le terme et le badge
+    &.qc-note-has-term {
+      // Couleur du trait, surchargeable (ex. en-tête de tableau foncé)
+      --qc-note-term-underline-color: #{token-value(color blue piv)};
+
+      .qc-note-term {
+        color: token-value(color text primary);
+      }
+
+      // Lien : en ligne, le trait suit chaque ligne d'un terme long
+      &:is(a) {
+        display: inline;
+        padding-bottom: 1px;
+        @include term-underline;
+
+        // Badge à sa place, sans dépasser du texte (contour de focus droit)
+        .qc-note-number-wrapper {
+          padding-block: 0;
+          margin-bottom: rem(4);
+          vertical-align: bottom;
+        }
+      }
+
+      // Bouton (mode feuille) : il reste un bloc, le trait suit chaque ligne du
+      // terme et passe sous le badge, calés tous deux sur le bas du texte
+      &:is(button) {
+        display: inline-block;
+        text-align: left;
+
+        .qc-note-term,
+        .qc-note-number-wrapper {
+          @include term-underline;
+        }
+
+        .qc-note-term {
+          padding-bottom: 1px;
+        }
+
+        .qc-note-number-wrapper {
+          padding-top: 0;
+          margin-bottom: -1px;
+          vertical-align: text-bottom;
+        }
+      }
+    }
+
+    // Zone du badge : 4px autour du badge, quel que soit le nombre de chiffres
+    // (24x24 pour un badge de 16x16).
+    .qc-note-number-wrapper {
+      @include flex-center;
+      padding: rem(4);
+    }
+
+    .qc-note-number {
+      @include flex-center;
+      font-size: rem(12);
+      font-weight: token-value(font weight bold);
+      line-height: 0;
+      background-color: token-value(color blue pale);
+      color: token-value(color blue piv);
+      min-width: token-value(spacer, sm);
+      min-height: token-value(spacer, sm);
+      // Dégagement intérieur : le badge s'élargit avec le nombre de chiffres
+      padding-inline: rem(2);
+    }
+
+    &:hover,
+    &:active {
+      &.qc-note-has-term,
+      &.qc-note-has-term :is(.qc-note-term, .qc-note-number-wrapper) {
+        background: none;
+      }
+
+      .qc-note-number {
+        outline: 1px solid token-value(color blue light);
+        outline-offset: -1px;
+      }
+    }
+
+    &.qc-note-has-term:active {
+      .qc-note-term {
+        @include active-link();
+      }
+
+      .qc-note-number {
+        outline: none;
+      }
+    }
+  }
+}
+
+// Appel de note sur un terme dans l'en-tête foncé d'un tableau standard : le
+// terme et son trait passent en blanc. Les en-têtes clairs (liste structurée,
+// en-tête gris, tableau simplifié) sont exclus.
+table:not(.qc-table--structured-list):not(.qc-table--grey-header):not(.qc-table--simplified) th qc-note-ref .qc-note-has-term,
+qc-table:not([structured-list]) th qc-note-ref .qc-note-has-term {
+  --qc-note-term-underline-color: #{token-value(color white)};
+
+  .qc-note-term {
+    color: token-value(color white);
+  }
+}
+
+// Un tableau suivi de ses notes : l'espace est porté par la liste (14px)
+// table.qc-table (et non table) : la marge vient de « table.qc-table » (0,1,1),
+// que « table:has(...) » (0,0,2) ne battrait pas.
+qc-table, table.qc-table {
+  &:has(+ qc-note-list) {
+    margin-bottom: 0;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Liste des définitions (qc-note-list)
+// ---------------------------------------------------------------------------
+qc-note-list {
+  display: block;
+  margin-bottom: token-value(spacer, lg);
+
+  @include media-mobile() {
+    display: none;
+  }
+
+  .qc-note-list-title {
+    @include header-font(h6);
+    border-top: 1px solid token-value(color grey light);
+    padding-top: token-value(spacer, lg);
+    margin-top: token-value(spacer, lg);
+    margin-bottom: token-value(spacer, xs);
+  }
+
+  // Les notes : <ol> pour plusieurs définitions, <p class="qc-note-list-single">
+  // pour une seule. Sans titre (ex. sous un tableau), 14px au-dessus.
+  .qc-note-list {
+    margin-top: token-value(spacer, sm);
+
+    // Une entrée : liens de retour + définition sur une même ligne, même
+    // police qu'il y ait une seule note ou plusieurs
+    li,
+    &.qc-note-list-single {
+      @include content-font(sm);
+      display: flex;
+      align-items: baseline;
+      gap: token-value(spacer, sm);
+    }
+
+    // Note unique : <div> (elle peut contenir du HTML de bloc). Reprend les
+    // marges qu'elle avait comme <p>.
+    &.qc-note-list-single {
+      margin-bottom: token-value(spacer, md);
+      max-inline-size: token-value(max-content-width);
+    }
+
+    // Liste de plusieurs définitions
+    &:not(.qc-note-list-single) {
+      list-style: none;
+      padding: 0;
+      margin-bottom: token-value(spacer, lg);
+
+      li {
+        margin-top: 0;
+        margin-bottom: rem(4);
+      }
+    }
+  }
+
+  // Sous le titre (bas de page) : seuls les 8px du titre séparent le titre des
+  // notes. Deux listes qui se suivent (notes de données + notes de contenu) :
+  // la seconde ne reprend pas la marge du haut.
+  .qc-note-list-title + .qc-note-list,
+  & + & .qc-note-list {
+    margin-top: 0;
+  }
+
+  .qc-note-backlinks {
+    // Garde les liens de retour (1, 2, …) côte à côte : sans ça, une définition
+    // longue fait rétrécir ce conteneur et les liens passent les uns sous les autres.
+    display: inline-flex;
+    flex-shrink: 0;
+    gap: token-value(spacer, sm);
+
+    // Lien de retour (numéro + flèche) : cible d'ancre depuis l'appel de note
+    .qc-note-backlink {
+      @include content-font(sm, bold);
+      display: inline-flex;
+      align-items: center;
+      color: token-value(color link text);
+      text-decoration: none;
+      // Décalage lors du scroll vers la définition (barre sticky éventuelle)
+      scroll-margin-top: token-value(spacer, xl);
+
+      &:hover {
+        text-decoration: underline;
+      }
+
+      &:active {
+        @include active-link();
+      }
+    }
+
+    // Zone de la flèche (16x24)
+    .qc-note-backlink-icon {
+      @include flex-center;
+      min-width: token-value(spacer, sm);
+      min-height: token-value(spacer, md);
+    }
+  }
+}

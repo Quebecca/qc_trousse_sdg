@@ -39,6 +39,14 @@ export class Utils {
         return document.getElementsByTagName("html")[0].getAttribute("lang") || "fr";
     }
 
+    /**
+     * Langue de base de la page, sans la région : « fr-CA » donne « fr ».
+     * @returns {string}
+     */
+    static getPageBaseLanguage() {
+        return Utils.getPageLanguage().split('-')[0].toLowerCase();
+    }
+
     static isTruthy(value) {
         if (typeof value === 'boolean') {
             return value;
