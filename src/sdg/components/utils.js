@@ -9,12 +9,13 @@ export class Utils {
                     .slice(0, -2)
                     .join('/')
         || '/'
+    // La base peut finir par une barre (« / », « …/dist/ ») ou être une URL absolue
+    // (« https://cdn… ») : on retire seulement les barres finales avant d'ajouter le
+    // dossier, pour ne jamais produire « //css/ » ni toucher au « // » du protocole.
     static cssRelativePath =
-        `${this.assetsBasePath}/css/`
-            .replace('//','/')
+        `${this.assetsBasePath.replace(/\/+$/, '')}/css/`
     static imagesRelativePath =
-        `${this.assetsBasePath}/img/`
-            .replace('//','/')
+        `${this.assetsBasePath.replace(/\/+$/, '')}/img/`
     static cssFileName =
         getCssFileName(document.currentScript.getAttribute('sdg-css-filename'), document.currentScript.src);
     static cssPath =

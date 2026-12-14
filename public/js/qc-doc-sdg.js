@@ -62578,8 +62578,8 @@ createHTML: (html) => {
 	//#region src/sdg/components/utils.js
 	var Utils = class {
 		static assetsBasePath = document.currentScript.getAttribute("sdg-assets-base-path") || new URL(document.currentScript.src).pathname.split("/").slice(0, -2).join("/") || "/";
-		static cssRelativePath = `${this.assetsBasePath}/css/`.replace("//", "/");
-		static imagesRelativePath = `${this.assetsBasePath}/img/`.replace("//", "/");
+		static cssRelativePath = `${this.assetsBasePath.replace(/\/+$/, "")}/css/`;
+		static imagesRelativePath = `${this.assetsBasePath.replace(/\/+$/, "")}/img/`;
 		static cssFileName = getCssFileName(document.currentScript.getAttribute("sdg-css-filename"), document.currentScript.src);
 		static cssPath = getCssPath(document.currentScript.getAttribute("sdg-css-path"), document.currentScript.src, this.cssRelativePath, this.cssFileName);
 		static sharedTexts = { openInNewTab: {
