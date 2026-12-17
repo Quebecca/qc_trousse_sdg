@@ -136,6 +136,27 @@
   <qc-tag removable value="17">Centre-du-Québec</qc-tag>
 </qc-tag-group>
 
+<h2 class="qc-heading-xs tag-cas">Même hauteur : quatre étiquettes sur deux rangées</h2>
+<p>Deux lignes, une ligne, une ligne, deux lignes. La largeur du groupe force le retour à la ligne : deux étiquettes par rangée, chaque rangée mêlant une étiquette de deux lignes et une d’une ligne : dans une rangée, les étiquettes ont la même hauteur.</p>
+<qc-tag-group id="g-align" style="max-inline-size: 700px">
+  <qc-tag removable value="cabinet">Cabinet de la ministre responsable de l’Habitation</qc-tag>
+  <qc-tag removable value="shq">Société d’habitation du Québec</qc-tag>
+  <qc-tag removable value="regie">Régie du logement</qc-tag>
+  <qc-tag removable value="mamh">Ministère de l’Habitation et des Affaires municipales de la région</qc-tag>
+</qc-tag-group>
+
+<h2 class="qc-heading-xs tag-cas">Même hauteur : étiquette de navigation et étiquette avec suppression</h2>
+<qc-tag-group id="g-align-nav">
+  <qc-tag><a href="/cabinet">Cabinet de la ministre responsable de l’Habitation</a></qc-tag>
+  <qc-tag removable value="shq">Société d’habitation du Québec</qc-tag>
+</qc-tag-group>
+
+<h2 class="qc-heading-xs tag-cas">Même hauteur : deux étiquettes de navigation</h2>
+<qc-tag-group id="g-align-links">
+  <qc-tag><a href="/cabinet">Cabinet de la ministre responsable de l’Habitation</a></qc-tag>
+  <qc-tag><a href="/shq">Société d’habitation du Québec</a></qc-tag>
+</qc-tag-group>
+
 <h2 class="qc-heading-xs tag-cas">Application : liste dans l’état</h2>
 <p>Web component : no-auto-remove, l’application garde la liste et réaffiche les étiquettes à chaque qc-remove. Svelte : liste liée.</p>
 <qc-tag-group id="app-list" no-auto-remove remove-status-message="Filtre {label} retiré"></qc-tag-group>
