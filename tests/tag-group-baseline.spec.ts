@@ -581,6 +581,92 @@ test.describe('Groupe d’étiquettes : disposition', () => {
         expect(await gaps(page)).toEqual(new Set([8]));
     });
 
+    // Surface visible d’une étiquette (celle qui porte le fond) : le bouton ou le lien, pas
+    // l’hôte qc-tag ni son enveloppe, qui peuvent être plus hauts que ce qu’on voit.
+    async function surfaces(page, group: string) {
+        return page.locator(`${group} > :is(qc-tag, .qc-tag-item)`).evaluateAll(elements =>
+            elements.map(element => {
+                // Le lien est dans le DOM de la page (slotté) ; le bouton, dans le shadow DOM
+                // du web component ou dans le DOM de l’application (Svelte).
+                const surface = element.querySelector('a')
+                    ?? (element.shadowRoot ?? element).querySelector('button')!;
+                return surface.getBoundingClientRect().toJSON();
+            }));
+    }
+
+    // Quatre étiquettes de hauteurs naturelles différentes (deux lignes, une ligne, une ligne,
+    // deux lignes) dans un groupe assez étroit pour passer à la ligne : deux rangées de deux
+    // étiquettes. Dans une rangée, les deux étiquettes ont la même hauteur, celle de la plus
+    // haute : le fond de l’étiquette courte s’étire, son contenu reste centré.
+    test('bureau : quatre étiquettes sur deux rangées, de même hauteur dans chaque rangée', {
+        tag: ['@baseline', '@tag-group']
+    }, async ({page}) => {
+        // Cas : deux lignes, une ligne, une ligne, deux lignes ; étiquettes avec suppression,
+        // groupe de 700 px.
+        // Attendu : rangée 1 = étiquettes 1 et 2, rangée 2 = étiquettes 3 et 4 ; dans chaque
+        // rangée, les surfaces ont la même hauteur (celle de l’étiquette de deux lignes) et le
+        // même bord supérieur ; 8 px entre les rangées.
+        await page.setViewportSize(desktop);
+        const boxes = await surfaces(page, '#g-align');
+        expect(boxes).toHaveLength(4);
+        const [a, b, c, d] = boxes;
+        // Deux rangées de deux étiquettes.
+        expect(b.left).toBeGreaterThan(a.right);
+        expect(d.left).toBeGreaterThan(c.right);
+        expect(c.top).toBeGreaterThan(a.bottom);
+        expect(Math.abs(c.left - a.left)).toBeLessThan(1);
+        // Deux lignes de libellé : plus hautes qu’une étiquette d’une ligne (40 px).
+        expect(a.height).toBeGreaterThan(50);
+        expect(d.height).toBeGreaterThan(50);
+        // Même hauteur et même bord supérieur dans chaque rangée.
+        expect(Math.abs(a.height - b.height)).toBeLessThan(1);
+        expect(Math.abs(c.height - d.height)).toBeLessThan(1);
+        expect(Math.abs(a.top - b.top)).toBeLessThan(1);
+        expect(Math.abs(c.top - d.top)).toBeLessThan(1);
+        // 8 px entre les rangées.
+        expect(Math.round(c.top - a.bottom)).toBe(8);
+    });
+
+    test('bureau : étiquette de navigation et étiquette avec suppression de même hauteur', {
+        tag: ['@baseline', '@tag-group']
+    }, async ({page}) => {
+        // Cas : un lien de deux lignes et une étiquette avec suppression d’une ligne.
+        // Attendu : le lien et le bouton ont la même hauteur et le même bord supérieur.
+        await page.setViewportSize(desktop);
+        const [link, button] = await surfaces(page, '#g-align-nav');
+        expect(link.height).toBeGreaterThan(50);
+        expect(Math.abs(link.height - button.height)).toBeLessThan(1);
+        expect(Math.abs(link.top - button.top)).toBeLessThan(1);
+    });
+
+    test('bureau : deux étiquettes de navigation, deux lignes puis une ligne, de même hauteur', {
+        tag: ['@baseline', '@tag-group']
+    }, async ({page}) => {
+        // Cas de production : deux liens, le premier sur deux lignes, le second sur une ligne.
+        // Attendu : les deux liens ont la même hauteur et le même bord supérieur.
+        await page.setViewportSize(desktop);
+        const [first, second] = await surfaces(page, '#g-align-links');
+        expect(first.height).toBeGreaterThan(50);
+        expect(Math.abs(first.height - second.height)).toBeLessThan(1);
+        expect(Math.abs(first.top - second.top)).toBeLessThan(1);
+    });
+
+    test('bureau : le contenu de l’étiquette la plus courte reste centré', {
+        tag: ['@baseline', '@tag-group']
+    }, async ({page}) => {
+        // Cas : « Société d’habitation du Québec », une ligne, étirée à la hauteur de sa voisine.
+        // Attendu : son libellé est centré verticalement dans le bouton (marges égales en haut
+        // et en bas, à 1 px près).
+        await page.setViewportSize(desktop);
+        const margins = await page.locator('#g-align-nav > :is(qc-tag, .qc-tag-item)').nth(1).evaluate(element => {
+            const button = (element.shadowRoot ?? element).querySelector('button')!;
+            const label = button.querySelector('.qc-tag-label')!.getBoundingClientRect();
+            const box = button.getBoundingClientRect();
+            return {top: label.top - box.top, bottom: box.bottom - label.bottom};
+        });
+        expect(Math.abs(margins.top - margins.bottom)).toBeLessThan(1.5);
+    });
+
     test('mobile : 8 px entre les étiquettes, à l’horizontale et à la verticale', {
         tag: ['@baseline', '@tag-group', '@mobile']
     }, async ({page}) => {

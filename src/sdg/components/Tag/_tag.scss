@@ -55,19 +55,33 @@ qc-tag-group {
 qc-tag-group:not(:defined) {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: stretch;
   gap: token-value(spacer, xs);
 }
 
 // Disposition du groupe, dans le shadow DOM de qc-tag-group et dans le DOM de l'application
 // (TagGroup.svelte). Côte à côte, retour à la ligne au besoin, même espace
-// dans les deux axes (modèle .qc-button-group). Centrées comme une étiquette
-// seule (vertical-align: middle).
+// dans les deux axes (modèle .qc-button-group). Dans une rangée, les étiquettes ont la
+// même hauteur, celle de la plus haute : quand leurs libellés n'ont pas le même nombre de
+// lignes, le fond de la plus courte s'étire et son contenu reste centré.
 .qc-tag-group {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: stretch;
   gap: token-value(spacer, xs);
+}
+
+// Dans un groupe, l'hôte et l'enveloppe de l'étiquette sont des boîtes flex : le bouton ou
+// le lien qu'ils contiennent s'étire avec eux (sinon seul l'hôte s'étirerait, et son fond
+// resterait à la hauteur du contenu).
+qc-tag-group > qc-tag,
+.qc-tag-group > .qc-tag-item {
+  display: flex;
+}
+
+// Enveloppe de l'étiquette de navigation : le lien qu'elle contient s'étire avec elle.
+span.qc-tag {
+  display: inline-flex;
 }
 
 // Étiquette de navigation : le lien occupe toute l'étiquette.

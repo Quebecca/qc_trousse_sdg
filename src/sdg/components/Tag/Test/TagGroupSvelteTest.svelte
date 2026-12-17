@@ -181,6 +181,27 @@
   {/each}
 </TagGroup>
 
+<h2 class="qc-heading-xs tag-cas">Même hauteur : quatre étiquettes sur deux rangées</h2>
+<p>Deux lignes, une ligne, une ligne, deux lignes. La largeur du groupe force le retour à la ligne : deux étiquettes par rangée, chaque rangée mêlant une étiquette de deux lignes et une d’une ligne : dans une rangée, les étiquettes ont la même hauteur.</p>
+<TagGroup id="g-align" style="max-inline-size: 700px">
+  <Tag removable value="cabinet">Cabinet de la ministre responsable de l’Habitation</Tag>
+  <Tag removable value="shq">Société d’habitation du Québec</Tag>
+  <Tag removable value="regie">Régie du logement</Tag>
+  <Tag removable value="mamh">Ministère de l’Habitation et des Affaires municipales de la région</Tag>
+</TagGroup>
+
+<h2 class="qc-heading-xs tag-cas">Même hauteur : étiquette de navigation et étiquette avec suppression</h2>
+<TagGroup id="g-align-nav">
+  <Tag><a href="/cabinet">Cabinet de la ministre responsable de l’Habitation</a></Tag>
+  <Tag removable value="shq">Société d’habitation du Québec</Tag>
+</TagGroup>
+
+<h2 class="qc-heading-xs tag-cas">Même hauteur : deux étiquettes de navigation</h2>
+<TagGroup id="g-align-links">
+  <Tag><a href="/cabinet">Cabinet de la ministre responsable de l’Habitation</a></Tag>
+  <Tag><a href="/shq">Société d’habitation du Québec</a></Tag>
+</TagGroup>
+
 <h2 class="qc-heading-xs tag-cas">Application : liste dans l’état</h2>
 <p>Web component : no-auto-remove, l’application garde la liste et réaffiche les étiquettes à chaque qc-remove. Svelte : liste liée.</p>
 <TagGroup id="app-list" removeStatusMessage={message} bind:items={filters} />
