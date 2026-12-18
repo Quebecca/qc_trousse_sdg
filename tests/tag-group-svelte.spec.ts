@@ -651,6 +651,25 @@ test.describe('Groupe d’étiquettes : disposition', () => {
         expect(Math.abs(first.top - second.top)).toBeLessThan(1);
     });
 
+    test('bureau : le libellé d’une étiquette de navigation étirée est centré verticalement', {
+        tag: ['@svelte', '@tag-group']
+    }, async ({page}) => {
+        // Cas : « Société d’habitation du Québec » est un lien d’une ligne, étiré à la hauteur
+        // du lien de deux lignes qui le précède (étiquettes de navigation seulement, sans X).
+        // Attendu : son libellé est centré verticalement dans le lien (marges égales en haut
+        // et en bas, à 1 px près), comme celui d’une étiquette avec suppression.
+        await page.setViewportSize(desktop);
+        const margins = await page.locator('#g-align-links a').nth(1).evaluate((link: Element) => {
+            const range = document.createRange();
+            range.selectNodeContents(link);
+            const text = range.getBoundingClientRect();
+            const box = link.getBoundingClientRect();
+            return {height: box.height, top: text.top - box.top, bottom: box.bottom - text.bottom};
+        });
+        expect(margins.height).toBeGreaterThan(50); // étiré à deux lignes
+        expect(Math.abs(margins.top - margins.bottom)).toBeLessThan(1.5);
+    });
+
     test('bureau : le contenu de l’étiquette la plus courte reste centré', {
         tag: ['@svelte', '@tag-group']
     }, async ({page}) => {

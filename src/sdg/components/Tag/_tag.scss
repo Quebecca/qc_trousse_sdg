@@ -92,6 +92,14 @@ qc-tag a,
 .qc-tag a {
   @include tag-surface();
   @include tag-clamp();
+  // Lien étiré à la hauteur de sa voisine (groupe) : le libellé reste centré verticalement,
+  // comme celui d'une étiquette avec suppression. Le lien est une boîte -webkit-box
+  // verticale (coupure à deux lignes) : aucune propriété ne centre seule dans les trois
+  // moteurs. align-content centre dans Chromium et Firefox, box-pack dans WebKit, et
+  // box-align: start garde le texte aligné à gauche (WebKit le centrerait sinon).
+  align-content: center;
+  -webkit-box-pack: center;
+  -webkit-box-align: start;
   min-width: calc(#{token-value(spacer, 7)} - 2 * #{$tag-padding-x});
   border: solid transparent;
   border-width: calc((#{$tag-min-height} - 1lh) / 2) $tag-padding-x;
